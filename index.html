@@ -6369,6 +6369,21 @@ html body #xnav button[data-zk="cat"]{display:none !important}
   }
   run(0);
 })();
-</script>
+</script><style>
+/* ===== CORRECTIF : en-tête et zone de recherche fixes au défilement ===== */
+html,body{
+  overflow-x:clip !important;
+  overflow-y:visible !important;
+}
+header{
+  position:sticky !important;
+  top:0 !important;
+  z-index:100 !important;
+}
+#zk-sticky{
+  position:sticky !important;
+  z-index:90 !important;
+}
+</style>
 </body>
 </html>
