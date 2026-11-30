@@ -6626,6 +6626,75 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
 }
+</style><style>
+/* ===== AJUSTEMENTS : rapprochement avec la photo de référence (apparence seulement) ===== */
+
+/* En-tête : titre visible, avec une lueur cyan et un sous-titre */
+header h1{
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  color:#FFFFFF !important;
+  font-size:20px !important;
+  font-weight:900 !important;
+  letter-spacing:.06em !important;
+  text-shadow:0 0 14px rgba(91,225,255,.45) !important;
+  display:block !important;
+  text-align:center;
+}
+header h1::before{display:none !important}
+header h1::after{
+  content:"Acheter • Vendre • Promouvoir";
+  display:block;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.04em;
+  color:#9DB2D1;
+  text-shadow:none;
+  margin-top:2px;
+}
+
+/* Recherche : loupe intégrée et champ plus haut */
+#zk-sticky #q{
+  height:52px;
+  padding-left:48px !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239DB2D1' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important;
+  background-position:16px center !important;
+  background-size:20px 20px !important;
+}
+#zk-sticky select{height:46px}
+
+/* Titres de section lisibles sur fond sombre */
+.xsec-h h2,#xhome h2{
+  color:#F2F7FF !important;
+  text-shadow:0 0 10px rgba(91,225,255,.25);
+}
+.xsec-h a{color:#5BE1FF !important}
+
+/* Bouton central Publier : grand cercle lumineux avec « + » */
+#xnav #xsell span{font-size:0 !important}
+#xnav #xsell span:first-child{
+  width:60px !important;
+  height:60px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin-top:-26px !important;
+}
+#xnav #xsell span::after{
+  content:"+";
+  font-size:34px;
+  font-weight:300;
+  line-height:1;
+  color:#FFFFFF;
+}
+#xnav #xsell{font-size:11px;font-weight:700}
+
+/* Barre du bas : étiquettes plus nettes */
+#xnav button{font-size:11px;letter-spacing:.01em}
+#xnav button.on{text-shadow:0 0 8px rgba(91,225,255,.5)}
 </style>
 </body>
 </html>
