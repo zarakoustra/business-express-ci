@@ -115,7 +115,201 @@ text-shadow:
 50%{box-shadow:0 0 16px #00E5FF,inset 0 0 12px rgba(0,229,255,.7)}
 }
 @media (prefers-reduced-motion:reduce){header h1{animation:none}}
-</style>  
+</style><style>
+/* =========================================================
+   ZARAKOUSTRA : THÈME MODERNE (étape 1 : apparence seulement)
+   Palette : #A8DDF7 (bleu ciel), #F4FAFF (blanc),
+             #0B2545 (bleu foncé), #0B6FA8 (bleu principal)
+   ========================================================= */
+
+:root{
+  --zk-sky:#A8DDF7;
+  --zk-bg:#F4FAFF;
+  --zk-navy:#0B2545;
+  --zk-main:#0B6FA8;
+  --zk-line:#D9EAF5;
+  --zk-muted:#5E7189;
+  --zk-card:#FFFFFF;
+  --zk-shadow:0 2px 10px rgba(11,37,69,.07);
+  --zk-radius:16px;
+
+  /* variables utilisées par le code existant */
+  --bg:var(--zk-bg);
+  --tx:var(--zk-navy);
+  --mu:var(--zk-muted);
+  --bd:var(--zk-line);
+  --cd:var(--zk-card);
+  --nv:var(--zk-sky);
+  --hd:var(--zk-navy);
+  --ac:var(--zk-main);
+}
+
+html,body{background:var(--zk-bg)}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--zk-navy);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- En-tête ---------- */
+header{
+  background:var(--zk-card) !important;
+  border-bottom:1px solid var(--zk-line);
+  box-shadow:0 1px 8px rgba(11,37,69,.05);
+  padding:12px 16px !important;
+}
+header h1{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  animation:none !important;
+  color:var(--zk-main) !important;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-weight:800 !important;
+  font-size:19px !important;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+header #top{
+  background:var(--zk-main) !important;
+  color:#FFFFFF !important;
+  border:0 !important;
+  border-radius:20px !important;
+  font-weight:700;
+  min-height:38px !important;
+  padding:0 14px !important;
+}
+header button{background:var(--zk-card);color:var(--zk-navy)}
+.pfa img{border:2px solid var(--zk-sky) !important}
+.pfc{border:0 !important;background:var(--zk-card) !important;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* ---------- Recherche bien visible ---------- */
+#q{
+  background:var(--zk-card);
+  border:1px solid var(--zk-line);
+  border-radius:24px;
+  padding:10px 16px;
+  box-shadow:0 2px 8px rgba(11,37,69,.06);
+  font-size:15px;
+}
+#q:focus{outline:none;border-color:var(--zk-main);box-shadow:0 0 0 3px rgba(11,111,168,.15)}
+
+/* ---------- Champs, boutons ---------- */
+input,textarea,select{
+  background:var(--zk-card);
+  border:1px solid var(--zk-line);
+  border-radius:12px;
+  color:var(--zk-navy);
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:var(--zk-main);
+  box-shadow:0 0 0 3px rgba(11,111,168,.15);
+}
+.btn{
+  background:var(--zk-main);
+  color:#FFFFFF;
+  border-radius:14px;
+  font-weight:700;
+  box-shadow:0 2px 8px rgba(11,111,168,.25);
+}
+.btn2{
+  background:var(--zk-card);
+  color:var(--zk-main);
+  border:1.5px solid var(--zk-main);
+  border-radius:14px;
+  font-weight:700;
+}
+button{transition:transform .1s ease,box-shadow .2s ease}
+button:active{transform:scale(.98)}
+
+/* ---------- Sections, cartes ---------- */
+section,.mod{
+  background:var(--zk-card);
+  border:1px solid var(--zk-line);
+  border-radius:var(--zk-radius);
+  box-shadow:var(--zk-shadow);
+}
+button.card{
+  background:var(--zk-card);
+  border:1px solid var(--zk-line);
+  border-radius:var(--zk-radius);
+  box-shadow:var(--zk-shadow);
+  padding:0 0 10px;
+  overflow:hidden;
+  color:var(--zk-navy);
+}
+button.card img{border-radius:0 !important;display:block}
+button.card b{color:var(--zk-navy);padding:0 10px;margin-top:8px}
+button.card span{padding:0 10px}
+#list{gap:12px}
+h1,h2,h3{color:var(--zk-navy);letter-spacing:-.01em}
+
+/* ---------- Catégories : icônes en tuiles ---------- */
+#xcats button i{
+  background:var(--zk-sky) !important;
+  color:var(--zk-navy);
+  border-radius:18px !important;
+  box-shadow:0 2px 6px rgba(11,111,168,.15);
+}
+#xcats button{color:var(--zk-navy);font-weight:600}
+
+/* ---------- Barre de navigation inférieure ---------- */
+#xnav{
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  border:0 !important;
+  border-top:1px solid var(--zk-line) !important;
+  border-radius:0 !important;
+  background:var(--zk-card) !important;
+  box-shadow:0 -4px 16px rgba(11,37,69,.08) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+#xnav button{color:var(--zk-muted);font-weight:600;font-size:11px}
+#xnav button.on{color:var(--zk-main)}
+#xnav button span{font-size:20px}
+#xsell span{
+  width:50px;height:50px;
+  border-radius:50%;
+  background:var(--zk-main);
+  color:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  margin-top:-20px;
+  box-shadow:0 4px 12px rgba(11,111,168,.35);
+}
+#xsell{color:var(--zk-main) !important}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- Messagerie ---------- */
+.xb.me{background:var(--zk-sky);color:var(--zk-navy)}
+.xb.ot{background:var(--zk-card);border:1px solid var(--zk-line)}
+.xbox{background:var(--zk-bg);border-radius:12px;padding:8px}
+
+/* ---------- Responsive ---------- */
+@media (min-width:700px){
+  main{max-width:720px}
+  #list{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1000px){
+  main{max-width:960px}
+  #list{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ---------- Mode sombre : cohérent avec la nouvelle palette ---------- */
+:root[data-theme="dark"]{
+  --zk-bg:#0B1A2E;
+  --zk-card:#132A45;
+  --zk-line:#1F3A58;
+  --zk-navy:#F4FAFF;
+  --zk-muted:#9FB6CC;
+}
+</style>
 </head>
 <body>
 <header>
@@ -4877,6 +5071,347 @@ function fixTitle(){
 }
 fixTitle();
 new MutationObserver(fixTitle).observe(document.body,{childList:true,subtree:true,characterData:true});
+</script><style>
+/* ===== ÉTAPE 2 : BANNIÈRE + SECTIONS D'ACCUEIL (apparence seulement) ===== */
+#xpromo{
+  position:relative;
+  background:linear-gradient(120deg,#0B2545 0%,#0B6FA8 65%,#A8DDF7 100%);
+  color:#FFFFFF;
+  border:0;
+  border-radius:18px;
+  padding:18px;
+  margin:12px 0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  box-shadow:0 6px 18px rgba(11,37,69,.18);
+  overflow:hidden;
+}
+#xpromo h2{color:#FFFFFF;margin:0;font-size:20px;font-weight:800;line-height:1.25;max-width:78%}
+#xpromo p{margin:0;font-size:14px;opacity:.92;max-width:78%}
+#xpromo button{
+  align-self:flex-start;
+  margin-top:6px;
+  background:#FFFFFF;
+  color:#0B2545;
+  border:0;
+  border-radius:20px;
+  padding:8px 16px;
+  min-height:0;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+#xpromo .xp-ico{position:absolute;right:14px;top:12px;font-size:56px;opacity:.9}
+
+#xhome{display:flex;flex-direction:column;gap:4px}
+.xsec{margin:8px 0 0}
+.xsec-h{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 10px}
+.xsec-h h2{font-size:17px;font-weight:800;margin:0;color:#0B2545}
+.xsec-h a{font-size:13px;font-weight:700;color:#0B6FA8;cursor:pointer;text-decoration:none}
+.xgrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.xp{
+  background:#FFFFFF;
+  border:1px solid #E1EAF5;
+  border-radius:16px;
+  box-shadow:0 2px 10px rgba(11,37,69,.07);
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  padding:0 0 10px;
+  min-height:0;
+  font-weight:400;
+  color:#0B2545;
+  text-align:left;
+}
+.xp img,.xp .xph{width:100%;height:120px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#A8DDF7;color:#0B2545;font-size:12px}
+.xp b{font-size:15px;color:#0B6FA8;padding:8px 10px 0}
+.xp .xt{font-size:14px;padding:2px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp .xm{font-size:12px;padding:4px 10px 0;color:#5B6B82}
+.xp .xv{font-size:12px;padding:2px 10px 0;color:#0B6FA8;font-weight:700}
+@media (min-width:700px){.xgrid2{grid-template-columns:repeat(4,1fr)}}
+
+:root[data-theme="dark"] .xp{background:#132A45;color:#F4FAFF;border-color:#1F3A58}
+:root[data-theme="dark"] .xsec-h h2{color:#F4FAFF}
+</style>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var list=$('list'), q=$('q'), fc=$('fc'), fv=$('fv');
+  if(!list || !q) return;
+
+  /* Supprime l'ancienne bannière si elle existe encore */
+  var old=$('xbanner'); if(old) old.remove();
+
+  /* 1. Bannière promotionnelle */
+  var promo=$('xpromo');
+  if(!promo){
+    promo=document.createElement('section');
+    promo.id='xpromo';
+    promo.innerHTML=
+      '<span class="xp-ico">🛍️</span>' +
+      '<h2>Achetez, vendez et promouvez en toute sécurité</h2>' +
+      '<p>La marketplace africaine, proche de vous.</p>' +
+      '<button type="button" id="xpromo-btn">Découvrir →</button>';
+    q.before(promo);
+    $('xpromo-btn').onclick=function(){ list.scrollIntoView({behavior:'smooth'}); };
+  }
+
+  /* 2. Conteneurs des sections */
+  var home=$('xhome');
+  var allTitle=document.createElement('div');
+  allTitle.className='xsec-h';
+  var allH=document.createElement('h2');
+  allH.textContent='Toutes les annonces';
+  allTitle.append(allH);
+  if(!home){
+    home=document.createElement('div');
+    home.id='xhome';
+    list.before(home);
+    list.before(allTitle);
+  }
+
+  /* Lit les annonces déjà affichées dans la liste (aucune requête nouvelle) */
+  function readCards(){
+    return Array.from(list.querySelectorAll(':scope>button.card')).map(function(c){
+      var b=c.querySelector('b');
+      var priceText=b?b.textContent:'';
+      var price=parseInt(priceText.replace(/\D/g,''),10)||0;
+      var title='', city='', rating='', verified=false;
+      Array.from(c.querySelectorAll('span')).forEach(function(s){
+        var t=s.textContent;
+        if(s.classList.contains('ok')) verified=true;
+        else if(s.classList.contains('mu')){
+          if(t.indexOf('★')===0) rating=t;
+          else if(!city) city=t;
+        }
+        else if(!title) title=t;
+      });
+      var img=c.querySelector('img');
+      var m=rating.match(/★\s*([\d.,]+)/);
+      return {
+        el:c, title:title, priceText:priceText, price:price,
+        city:city, rating:rating, verified:verified,
+        stars: m ? parseFloat(m[1].replace(',','.')) : 0,
+        photo: img ? img.src : ''
+      };
+    });
+  }
+
+  /* Crée une carte produit moderne qui déclenche la carte d'origine */
+  function makeCard(d){
+    var a=document.createElement('button');
+    a.type='button';
+    a.className='xp';
+    var pic;
+    if(d.photo){ pic=document.createElement('img'); pic.src=d.photo; pic.alt=d.title; }
+    else { pic=document.createElement('div'); pic.className='xph'; pic.textContent='Pas de photo'; }
+    var p=document.createElement('b'); p.textContent=d.priceText;
+    var t=document.createElement('span'); t.className='xt'; t.textContent=d.title;
+    var m=document.createElement('span'); m.className='xm';
+    m.textContent=(d.city||'')+(d.verified?' · ✓ Vendeur vérifié':'');
+    a.append(pic,p,t,m);
+    if(d.rating){
+      var r=document.createElement('span'); r.className='xv'; r.textContent=d.rating;
+      a.append(r);
+    }
+    a.onclick=function(){ d.el.click(); };
+    return a;
+  }
+
+  function section(title, items){
+    if(!items.length) return;
+    var w=document.createElement('div'); w.className='xsec';
+    var h=document.createElement('div'); h.className='xsec-h';
+    var h2=document.createElement('h2'); h2.textContent=title;
+    var a=document.createElement('a'); a.textContent='Voir tout →';
+    a.onclick=function(){ list.scrollIntoView({behavior:'smooth'}); };
+    h.append(h2,a);
+    var g=document.createElement('div'); g.className='xgrid2';
+    items.slice(0,4).forEach(function(d){ g.append(makeCard(d)); });
+    w.append(h,g);
+    home.append(w);
+  }
+
+  function build(){
+    var data=readCards();
+    var filtering=(q.value.trim()!=='' || (fc && fc.value) || (fv && fv.value));
+
+    home.innerHTML='';
+    home.style.display=(filtering || !data.length)?'none':'';
+    allH.textContent=filtering?'Résultats':'Toutes les annonces';
+
+    if(filtering) return;
+
+    var popular=data.filter(function(d){return d.rating;})
+                    .sort(function(a,b){return b.stars-a.stars;});
+    popular=popular.concat(data.filter(function(d){return !d.rating;}));
+
+    section('🔥 Populaires', popular);
+    section('🆕 Nouveautés', data);
+    section('💰 Meilleures offres', data.slice().sort(function(a,b){return a.price-b.price;}));
+  }
+
+  new MutationObserver(build).observe(list,{childList:true});
+  [q,fc,fv].forEach(function(el){
+    if(!el) return;
+    el.addEventListener('input',build);
+    el.addEventListener('change',build);
+  });
+  build();
+})();
+</script><style>
+/* ===== ÉTAPE 3 : BARRE DE NAVIGATION INFÉRIEURE (apparence) ===== */
+#xnav{
+  display:flex !important;
+  align-items:stretch;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  border:0 !important;
+  border-top:1px solid #E1EAF5 !important;
+  border-radius:0 !important;
+  background:#FFFFFF !important;
+  box-shadow:0 -4px 16px rgba(11,37,69,.08) !important;
+  padding:0 0 env(safe-area-inset-bottom,0px) !important;
+  overflow:visible !important;
+  z-index:50;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+#xnav button{
+  flex:1 1 0;
+  min-height:60px;
+  padding:6px 0 4px;
+  background:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  transform:none !important;
+  color:#5B6B82 !important;
+  font-size:11px;
+  font-weight:600;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  position:relative;
+}
+#xnav button span{font-size:20px;line-height:1}
+#xnav button.on{color:#0B6FA8 !important}
+#xnav button[data-k="fav"]{display:none !important}
+
+/* Bouton central Publier : cercle bleu qui dépasse */
+#xnav #xsell{color:#0B6FA8 !important;overflow:visible}
+#xnav #xsell span{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#0B6FA8;
+  color:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  margin-top:-24px;
+  box-shadow:0 4px 12px rgba(11,111,168,.35);
+}
+
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important}
+
+:root[data-theme="dark"] #xnav{background:#132A45 !important;border-top-color:#1F3A58 !important}
+:root[data-theme="dark"] #xnav button{color:#9FB6CC !important}
+:root[data-theme="dark"] #xnav button.on{color:#65BDEB !important}
+</style>
+
+<script type="module">
+(function(){
+  function run(tries){
+    var nav=document.getElementById('xnav');
+    var sell=document.getElementById('xsell');
+    if(!nav || !sell){
+      if(tries<25) setTimeout(function(){ run(tries+1); },200);
+      return;
+    }
+    if(nav.dataset.zk==='1') return;
+    nav.dataset.zk='1';
+
+    var home=nav.querySelector('[data-k="home"]');
+    var fav =nav.querySelector('[data-k="fav"]');
+    var msg =nav.querySelector('[data-k="msg"]');
+    var acc =nav.querySelector('[data-k="acc"]');
+    if(!home || !msg || !acc) return;
+
+    /* Change seulement le texte, sans toucher à l'icône ni au badge */
+    function setLabel(btn, txt){
+      var texts=Array.from(btn.childNodes).filter(function(n){ return n.nodeType===3; });
+      if(texts.length) texts[texts.length-1].textContent=txt;
+      else btn.append(document.createTextNode(txt));
+    }
+    function setIcon(btn, ic){
+      var s=btn.querySelector(':scope>span');
+      if(s) s.textContent=ic;
+    }
+    function setActive(btn){
+      nav.querySelectorAll('button').forEach(function(b){
+        b.classList.toggle('on', b===btn);
+      });
+    }
+
+    /* Libellés et icônes */
+    setIcon(home,'🏠');  setLabel(home,'Accueil');
+    setIcon(msg,'💬');   setLabel(msg,'Messages');
+    setIcon(acc,'👤');   setLabel(acc,'Profil');
+    setLabel(sell,'Publier');
+    setIcon(sell,'＋');
+
+    /* Nouveau bouton Catégories : affiche la grille des catégories de l'accueil */
+    var cat=nav.querySelector('[data-zk="cat"]');
+    if(!cat){
+      cat=document.createElement('button');
+      cat.type='button';
+      cat.dataset.zk='cat';
+      var ic=document.createElement('span');
+      ic.textContent='🗂️';
+      cat.append(ic, document.createTextNode('Catégories'));
+      cat.onclick=function(){
+        home.click();
+        setActive(cat);
+        setTimeout(function(){
+          var c=document.getElementById('xcats');
+          if(c) c.scrollIntoView({behavior:'smooth'});
+        },120);
+      };
+    }
+
+    /* Nouvel ordre : Accueil, Catégories, Publier, Messages, Profil */
+    nav.append(home, cat, sell, msg, acc);
+    if(fav) nav.append(fav); /* caché, mais toujours présent pour le code */
+
+    /* Garde l'état actif quand on utilise les autres boutons */
+    [home,msg,acc].forEach(function(b){
+      b.addEventListener('click',function(){ setActive(b); });
+    });
+    sell.addEventListener('click',function(){ setActive(sell); });
+
+    /* Enregistré n'est plus dans la barre : on le place dans Paramètres/Profil */
+    var sp=document.getElementById('settingsPanel');
+    if(sp && fav && !sp.querySelector('[data-zk-fav]')){
+      var fb=document.createElement('button');
+      fb.type='button';
+      fb.className='btn2';
+      fb.dataset.zkFav='1';
+      fb.textContent='♡ Mes annonces enregistrées';
+      fb.onclick=function(){ fav.click(); };
+      var h2=sp.querySelector('h2');
+      if(h2) h2.after(fb); else sp.prepend(fb);
+    }
+  }
+  run(0);
+})();
 </script>
 </body>
 </html>
