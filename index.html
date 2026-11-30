@@ -5845,6 +5845,128 @@ new MutationObserver(()=>{
     .then(()=>{i.views=(i.views||0)+1;})
     .catch(()=>{seen.delete(i.id);});
 }).observe(det,{childList:true});
+</script><style>
+#xsplash{
+  position:fixed;inset:0;z-index:300;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,#A8DDF7 0%,#0B6FA8 55%,#0B2545 100%);
+  color:#FFFFFF;
+  padding:max(48px,env(safe-area-inset-top,0px)) 24px max(32px,env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;
+  transition:opacity .4s ease;
+}
+#xsplash.hide{opacity:0;pointer-events:none}
+#xsplash .sp-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#xsplash .sp-logo{
+  width:120px;height:120px;border-radius:28px;background:#0B6FA8;
+  border:3px solid #FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+#xsplash .sp-logo b{font-size:64px;font-weight:900;line-height:.9}
+#xsplash .sp-logo small{font-size:12px;font-weight:700;letter-spacing:.05em}
+#xsplash h1{margin:8px 0 0;font-size:30px;font-weight:900;letter-spacing:.06em}
+#xsplash .sp-tag{margin:0;font-size:15px;font-weight:700}
+#xsplash .sp-sub{margin:4px 0 0;font-size:14px;opacity:.9;max-width:300px;line-height:1.5}
+#xsplash .sp-btns{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+#xsplash button{min-height:54px;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;border:0}
+#xsplash .sp-go{background:#FFFFFF;color:#0B2545}
+#xsplash .sp-login{background:transparent;color:#FFFFFF;border:2px solid #FFFFFF !important}
+</style>
+
+<script>
+(function(){
+  function show(){
+    if(document.getElementById('xsplash')) return;
+    var s=document.createElement('div');
+    s.id='xsplash';
+    s.innerHTML=
+      '<div class="sp-top">' +
+        '<div class="sp-logo"><b>Z</b><small>Koustra</small></div>' +
+        '<h1>ZARAKOUSTRA</h1>' +
+        '<p class="sp-tag">Acheter • Vendre • Promouvoir</p>' +
+        '<p class="sp-sub">Ensemble pour un commerce plus fort en Afrique</p>' +
+      '</div>' +
+      '<div class="sp-btns">' +
+        '<button type="button" class="sp-go">Commencer</button>' +
+        '<button type="button" class="sp-login">Se connecter</button>' +
+      '</div>';
+    document.body.appendChild(s);
+
+    function close(){
+      s.classList.add('hide');
+      setTimeout(function(){ s.remove(); },400);
+    }
+    s.querySelector('.sp-go').onclick=close;
+    s.querySelector('.sp-login').onclick=function(){
+      close();
+      var t=document.getElementById('top');
+      var a=document.getElementById('authp');
+      if(t && a && a.hidden) setTimeout(function(){ t.click(); },450);
+    };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show);
+  else show();
+})();
+</script><style>
+#xsplash{
+  position:fixed;inset:0;z-index:300;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,#A8DDF7 0%,#0B6FA8 55%,#0B2545 100%);
+  color:#FFFFFF;
+  padding:max(48px,env(safe-area-inset-top,0px)) 24px max(32px,env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;
+  transition:opacity .4s ease;
+}
+#xsplash.hide{opacity:0;pointer-events:none}
+#xsplash .sp-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#xsplash .sp-logo{
+  width:120px;height:120px;border-radius:28px;background:#0B6FA8;
+  border:3px solid #FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+#xsplash .sp-logo b{font-size:64px;font-weight:900;line-height:.9}
+#xsplash .sp-logo small{font-size:12px;font-weight:700;letter-spacing:.05em}
+#xsplash h1{margin:8px 0 0;font-size:30px;font-weight:900;letter-spacing:.06em}
+#xsplash .sp-tag{margin:0;font-size:15px;font-weight:700}
+#xsplash .sp-sub{margin:4px 0 0;font-size:14px;opacity:.9;max-width:300px;line-height:1.5}
+#xsplash .sp-btns{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+#xsplash button{min-height:54px;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;border:0}
+#xsplash .sp-go{background:#FFFFFF;color:#0B2545}
+#xsplash .sp-login{background:transparent;color:#FFFFFF;border:2px solid #FFFFFF !important}
+</style><script>
+(function(){
+  function show(){
+    if(document.getElementById('xsplash')) return;
+    var s=document.createElement('div');
+    s.id='xsplash';
+    s.innerHTML=
+      '<div class="sp-top">' +
+        '<div class="sp-logo"><b>Z</b><small>Koustra</small></div>' +
+        '<h1>ZARAKOUSTRA</h1>' +
+        '<p class="sp-tag">Acheter • Vendre • Promouvoir</p>' +
+        '<p class="sp-sub">Ensemble pour un commerce plus fort en Afrique</p>' +
+      '</div>' +
+      '<div class="sp-btns">' +
+        '<button type="button" class="sp-go">Commencer</button>' +
+        '<button type="button" class="sp-login">Se connecter</button>' +
+      '</div>';
+    document.body.appendChild(s);
+
+    function close(){
+      s.classList.add('hide');
+      setTimeout(function(){ s.remove(); },400);
+    }
+    s.querySelector('.sp-go').onclick=close;
+    s.querySelector('.sp-login').onclick=function(){
+      close();
+      var t=document.getElementById('top');
+      var a=document.getElementById('authp');
+      if(t && a && a.hidden) setTimeout(function(){ t.click(); },450);
+    };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show);
+  else show();
+})();
 </script>
 </body>
 </html>
