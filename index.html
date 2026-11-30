@@ -6301,6 +6301,74 @@ body[data-tab="home"]:not(.zk-searching) #list{display:none !important}
     if(cat) cat.click();
   },true);
 })();
+</script><style>
+/* ===== En-tête et recherche fixes pendant le défilement ===== */
+header{
+  position:sticky !important;
+  top:0;
+  z-index:100;
+}
+#zk-sticky{
+  position:sticky;
+  top:60px;
+  z-index:90;
+  background:#F4FAFF;
+  margin:0 -14px;
+  padding:8px 14px 10px;
+  box-shadow:0 4px 10px rgba(11,37,69,.05);
+}
+#zk-sticky #q{margin-bottom:8px}
+:root[data-theme="dark"] #zk-sticky{background:#101820}
+
+/* La zone fixe n'apparaît que sur l'accueil */
+body:not([data-tab="home"]) #zk-sticky,
+body:is(.sellmode,.catmode,.xprofmode) #zk-sticky{display:none !important}
+
+/* ===== Barre du bas : Enregistré remplace Catégories ===== */
+html body #xnav button[data-k="fav"]{display:flex !important}
+html body #xnav button[data-zk="cat"]{display:none !important}
+</style><script>
+(function(){
+  function run(tries){
+    var nav=document.getElementById('xnav');
+    var fav=nav && nav.querySelector('[data-k="fav"]');
+    var cat=nav && nav.querySelector('[data-zk="cat"]');
+    var sell=document.getElementById('xsell');
+    var q=document.getElementById('q');
+    var header=document.querySelector('header');
+    var main=document.querySelector('main');
+    var row=main && main.querySelector(':scope>.row');
+    if(!fav||!cat||!sell||!q||!header||!main||!row){
+      if(tries<40) setTimeout(function(){ run(tries+1); },200);
+      return;
+    }
+
+    /* 1. Bouton « Enregistré » dans la barre du bas */
+    var ic=fav.querySelector(':scope>span');
+    if(ic) ic.textContent='♡';
+    var texts=Array.prototype.filter.call(fav.childNodes,function(n){return n.nodeType===3;});
+    if(texts.length) texts[texts.length-1].textContent='Enregistré';
+    else fav.appendChild(document.createTextNode('Enregistré'));
+    cat.style.display='none';
+    nav.insertBefore(fav, sell);
+
+    /* 2. Regroupe recherche et filtres dans une zone fixe */
+    if(!document.getElementById('zk-sticky')){
+      var wrap=document.createElement('div');
+      wrap.id='zk-sticky';
+      q.parentNode.insertBefore(wrap,q);
+      wrap.appendChild(q);
+      wrap.appendChild(row);
+    }
+    function sizeSticky(){
+      var sticky=document.getElementById('zk-sticky');
+      if(sticky) sticky.style.top=header.offsetHeight+'px';
+    }
+    sizeSticky();
+    window.addEventListener('resize',sizeSticky);
+  }
+  run(0);
+})();
 </script>
 </body>
 </html>
