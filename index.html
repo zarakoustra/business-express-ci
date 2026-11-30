@@ -5705,6 +5705,146 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important}
   }
   run(0);
 })();
+</script><style>
+#xzk-ov{position:fixed;inset:0;z-index:150;background:rgba(11,37,69,.45);display:flex;align-items:flex-end;justify-content:center}
+#xzk-ov[hidden]{display:none}
+#xzk-ov .zk-box{background:#F4FAFF;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;color:#0B2545}
+#xzk-ov h2{margin:0;font-size:19px;font-weight:800}
+#xzk-ov .zk-card{background:#FFFFFF;border:1px solid #E1EAF5;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+#xzk-ov .zk-kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#xzk-ov .zk-kpi .zk-card{align-items:flex-start}
+#xzk-ov .zk-kpi b{font-size:22px;color:#0B6FA8}
+#xzk-ov .zk-kpi span{font-size:12px;color:#5B6B82}
+#xzk-ov .zk-mu{font-size:13px;color:#5B6B82;margin:0}
+#xzk-ov .zk-st{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#A8DDF7;color:#0B2545}
+#xzk-ov .zk-st.ok{background:#CFF5DD;color:#11633A}
+#xzk-ov .zk-close{min-height:48px;border-radius:14px;border:1.5px solid #0B6FA8;background:#FFFFFF;color:#0B6FA8;font-weight:700;font-size:16px}
+:root[data-theme="dark"] #xzk-ov .zk-box{background:#101820;color:#F4FAFF}
+:root[data-theme="dark"] #xzk-ov .zk-card{background:#132A45;border-color:#1F3A58}
+:root[data-theme="dark"] #xzk-ov .zk-mu,:root[data-theme="dark"] #xzk-ov .zk-kpi span{color:#9FB6CC}
+</style>
+
+<script type="module">
+import {getApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import {getFirestore,collection,query,where,onSnapshot,updateDoc,doc,increment} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+
+const auth=getAuth(getApp()),db=getFirestore(getApp());
+const $=id=>document.getElementById(id);
+const money=i=>Number(i.price).toLocaleString('fr-FR')+' FCFA'+(i.unit?' '+i.unit:'');
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+
+/* ---------- Fenêtre commune ---------- */
+const ov=el('div');ov.id='xzk-ov';ov.hidden=true;
+const boxEl=el('div',null,'zk-box');ov.append(boxEl);
+document.body.append(ov);
+ov.addEventListener('click',e=>{if(e.target===ov)close();});
+
+let cur=null;
+function close(){ov.hidden=true;cur=null;}
+function openWith(title,makeNodes){
+  cur=()=>{
+    boxEl.replaceChildren(el('h2',title),...makeNodes());
+    const x=el('button','Fermer','zk-close');x.type='button';x.onclick=close;
+    boxEl.append(x);
+  };
+  cur();
+  ov.hidden=false;
+  boxEl.scrollTop=0;
+}
+function refresh(){if(!ov.hidden&&cur)cur();}
+
+/* ---------- Données (mêmes requêtes que ton application) ---------- */
+let user=null,items=[],mine=[],buyer=[],seller=[],unsubs=[];
+
+onSnapshot(query(collection(db,'products'),where('ok','==',true)),s=>{
+  items=s.docs.map(d=>({id:d.id,...d.data()}));
+},()=>{});
+
+onAuthStateChanged(auth,u=>{
+  user=u;
+  unsubs.forEach(f=>f());unsubs=[];
+  mine=[];buyer=[];seller=[];
+  if(!u){refresh();return;}
+  unsubs.push(onSnapshot(query(collection(db,'products'),where('uid','==',u.uid)),s=>{
+    mine=s.docs.map(d=>({id:d.id,...d.data()}));refresh();
+  },()=>{}));
+  unsubs.push(onSnapshot(query(collection(db,'sales'),where('buyerUid','==',u.uid)),s=>{
+    buyer=s.docs.map(d=>({id:d.id,...d.data()}));refresh();
+  },()=>{}));
+  unsubs.push(onSnapshot(query(collection(db,'sales'),where('sellerUid','==',u.uid)),s=>{
+    seller=s.docs.map(d=>({id:d.id,...d.data()}));refresh();
+  },()=>{}));
+});
+
+/* ---------- Mes commandes ---------- */
+function ordersNodes(){
+  if(!user) return [el('p','Connecte-toi pour voir tes commandes.','zk-mu')];
+  if(!buyer.length) return [el('p','Tu n’as pas encore de commande. Les achats apparaissent ici après la confirmation de vente.','zk-mu')];
+  return buyer.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(s=>{
+    const c=el('div',null,'zk-card');
+    const ok=s.status==='confirmed';
+    c.append(
+      el('b',s.productTitle||'Annonce'),
+      el('span',ok?'Achat confirmé':'En attente de confirmation',ok?'zk-st ok':'zk-st'),
+      el('span',s.createdAt?new Date(s.createdAt).toLocaleDateString('fr-FR'):'','zk-mu')
+    );
+    return c;
+  });
+}
+
+/* ---------- Statistiques ---------- */
+function statsNodes(){
+  if(!user) return [el('p','Connecte-toi pour voir tes statistiques.','zk-mu')];
+  const views=mine.reduce((n,i)=>n+(i.views||0),0);
+  const online=mine.filter(i=>i.ok===true).length;
+  const sold=seller.filter(s=>s.status==='confirmed').length;
+  const bought=buyer.filter(s=>s.status==='confirmed').length;
+
+  const kpi=(n,label)=>{const c=el('div',null,'zk-card');c.append(el('b',String(n)),el('span',label));return c;};
+  const grid=el('div',null,'zk-kpi');
+  grid.append(kpi(views,'vues totales'),kpi(online,'annonces en ligne'),kpi(sold,'ventes confirmées'),kpi(bought,'achats confirmés'));
+
+  const nodes=[grid];
+  if(!mine.length){nodes.push(el('p','Publie une annonce pour voir ses statistiques.','zk-mu'));return nodes;}
+  nodes.push(el('p','Vues par annonce','zk-mu'));
+  mine.slice().sort((a,b)=>(b.views||0)-(a.views||0)).forEach(i=>{
+    const c=el('div',null,'zk-card');
+    c.append(el('b',i.title||'Sans titre'),
+      el('span',(i.views||0)+' vue(s) · '+(i.ok===true?'En ligne':'En attente de validation'),'zk-mu'));
+    nodes.push(c);
+  });
+  return nodes;
+}
+
+/* ---------- Boutons dans Paramètres ---------- */
+const sp=$('settingsPanel');
+if(sp){
+  const b1=el('button','🧾 Mes commandes','btn2');b1.type='button';
+  b1.onclick=()=>openWith('🧾 Mes commandes',ordersNodes);
+  const b2=el('button','📊 Statistiques','btn2');b2.type='button';
+  b2.onclick=()=>openWith('📊 Statistiques',statsNodes);
+  const h=sp.querySelector('h2');
+  if(h) h.after(b1,b2); else sp.prepend(b1,b2);
+}
+
+/* ---------- Compte des vues ---------- */
+/* Une seule vue par annonce et par session ; les vues du propriétaire ne comptent pas */
+const seen=new Set();
+const det=$('detail');
+new MutationObserver(()=>{
+  if(det.hidden) return;
+  const t=[...det.children].find(e=>e.tagName==='B');
+  const m=det.querySelector(':scope>h2');
+  if(!t||!m) return;
+  const i=items.find(x=>x.title===t.textContent&&money(x)===m.textContent);
+  if(!i||seen.has(i.id)) return;
+  if(user&&user.uid===i.uid) return;
+  seen.add(i.id);
+  updateDoc(doc(db,'products',i.id),{views:increment(1)})
+    .then(()=>{i.views=(i.views||0)+1;})
+    .catch(()=>{seen.delete(i.id);});
+}).observe(det,{childList:true});
 </script>
 </body>
 </html>
