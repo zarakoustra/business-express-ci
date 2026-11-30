@@ -6186,6 +6186,121 @@ header #top{
   }
   setupHomeIcons(0);
 })();
+</script><style>
+/* ===== CORRECTIFS : sections d'accueil visibles sur les autres onglets ===== */
+body:not([data-tab="home"]) :is(#xpromo,#xhome,#xcats,#xcatview,#xbanner,.xsec-h){
+  display:none !important;
+}
+
+/* ===== CORRECTIFS : titres des annonces sans encadré noir ===== */
+.xp span,
+.xp b,
+button.card span,
+button.card b{
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  text-shadow:none !important;
+}
+.xp .xt{display:block;font-size:14px;font-weight:600;color:#0B2545;padding:2px 10px 0}
+
+/* ===== CORRECTIFS : bouton central Publier ===== */
+#xnav #xsell{
+  display:flex !important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#0B6FA8 !important;
+}
+#xnav #xsell span:first-child{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#0B6FA8 !important;
+  color:#FFFFFF !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  font-weight:700;
+  line-height:1;
+  margin-top:-24px;
+  box-shadow:0 4px 12px rgba(11,111,168,.35);
+}
+#xnav #xsell{font-size:11px;font-weight:700}
+</style><style>
+/* ===== CORRECTIFS : sections d'accueil visibles sur les autres onglets ===== */
+body:not([data-tab="home"]) :is(#xpromo,#xhome,#xcats,#xcatview,#xbanner,.xsec-h){
+  display:none !important;
+}
+
+/* ===== CORRECTIFS : titres des annonces sans encadré noir ===== */
+.xp span,
+.xp b,
+button.card span,
+button.card b{
+  border:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  text-shadow:none !important;
+}
+.xp .xt{display:block;font-size:14px;font-weight:600;color:#0B2545;padding:2px 10px 0}
+
+/* ===== CORRECTIFS : bouton central Publier ===== */
+#xnav #xsell{
+  display:flex !important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#0B6FA8 !important;
+}
+#xnav #xsell span:first-child{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#0B6FA8 !important;
+  color:#FFFFFF !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  font-weight:700;
+  line-height:1;
+  margin-top:-24px;
+  box-shadow:0 4px 12px rgba(11,111,168,.35);
+}
+#xnav #xsell{font-size:11px;font-weight:700}
+</style><style>
+/* ===== Accueil : on masque la liste des annonces tant qu'aucune recherche ou filtre n'est actif ===== */
+body[data-tab="home"]:not(.zk-searching) #list{display:none !important}
+</style>
+
+<script>
+(function(){
+  /* 1. Détecte si une recherche ou un filtre est actif */
+  function check(){
+    var q=document.getElementById('q'),
+        fc=document.getElementById('fc'),
+        fv=document.getElementById('fv');
+    var on=(q && q.value.trim()!=='') || (fc && fc.value) || (fv && fv.value);
+    document.body.classList.toggle('zk-searching', !!on);
+  }
+  ['q','fc','fv'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){ el.addEventListener('input',check); el.addEventListener('change',check); }
+  });
+  setInterval(check, 400);
+  check();
+  /* 2. « Voir tout » des sections ouvre la fenêtre Catégories */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('.xsec a');
+    if(!a) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var cat=document.querySelector('[data-zk="cat"]');
+    if(cat) cat.click();
+  },true);
+})();
 </script>
 </body>
 </html>
