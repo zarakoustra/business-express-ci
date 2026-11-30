@@ -5967,6 +5967,225 @@ new MutationObserver(()=>{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show);
   else show();
 })();
+</script><style>
+/* ===== EN-TÊTE DE L'ACCUEIL (apparence seulement) ===== */
+header{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px;
+  background:#FFFFFF !important;
+  padding:10px 14px !important;
+  border-bottom:1px solid #E1EAF5 !important;
+  box-shadow:0 2px 8px rgba(11,37,69,.06) !important;
+}
+header h1{
+  flex:1 1 auto !important;
+  margin:0 !important;
+  text-align:center !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  text-shadow:none !important;
+  animation:none !important;
+  color:#0B6FA8 !important;
+  font-size:18px !important;
+  font-weight:900 !important;
+  letter-spacing:.05em !important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+header #top{
+  flex:0 0 auto;
+  background:#0B6FA8 !important;
+  color:#FFFFFF !important;
+  border:0 !important;
+  border-radius:20px !important;
+  min-height:36px !important;
+  padding:0 12px !important;
+  font-size:13px !important;
+  font-weight:700;
+}
+.pf{flex:0 0 auto}
+.pfa{width:40px !important;height:40px !important}
+.pfa img{width:40px !important;height:40px !important;border:2px solid #A8DDF7 !important}
+.pft{display:none}
+
+/* Recherche et bannière */
+#q{
+  background:#FFFFFF;
+  border:1px solid #E1EAF5;
+  border-radius:24px;
+  padding:10px 16px;
+  box-shadow:0 2px 8px rgba(11,37,69,.06);
+}
+#xpromo{
+  background:linear-gradient(120deg,#0B6FA8 0%,#2F9BD6 100%) !important;
+  border-radius:18px !important;
+}
+
+/* Icônes de catégories sur l'accueil */
+#xcats{gap:14px 8px}
+#xcats button i{
+  width:100%;
+  max-width:72px;
+  aspect-ratio:1/1;
+  border-radius:18px !important;
+  background:#A8DDF7 !important;
+  color:#0B2545;
+}
+#xcats button.zk-more i{background:#0B6FA8 !important;color:#FFFFFF}
+
+/* ===== FENÊTRE CATÉGORIES PLEIN ÉCRAN ===== */
+#xzk-cats{
+  position:fixed;
+  inset:0;
+  z-index:120;
+  background:#F4FAFF;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  display:none;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+#xzk-cats.open{display:block}
+#xzk-cats .zk-top{
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  padding-top:max(14px,env(safe-area-inset-top,0px));
+  background:#FFFFFF;
+  border-bottom:1px solid #E1EAF5;
+}
+#xzk-cats .zk-top b{font-size:18px;font-weight:800;color:#0B2545}
+#xzk-cats .zk-back{
+  min-height:40px;
+  padding:0 14px;
+  border-radius:20px;
+  border:1.5px solid #0B6FA8;
+  background:#FFFFFF;
+  color:#0B6FA8;
+  font-weight:700;
+}
+#xzk-cats .zk-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  padding:16px;
+}
+#xzk-cats .zk-tile{
+  background:#FFFFFF;
+  border:1px solid #E1EAF5;
+  border-radius:18px;
+  padding:14px 6px;
+  min-height:112px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  color:#0B2545;
+  text-align:center;
+  box-shadow:0 2px 8px rgba(11,37,69,.06);
+}
+#xzk-cats .zk-tile i{
+  font-style:normal;
+  font-size:28px;
+  width:58px;
+  height:58px;
+  border-radius:18px;
+  background:#A8DDF7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+@media (min-width:700px){#xzk-cats .zk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root[data-theme="dark"] #xzk-cats{background:#101820}
+:root[data-theme="dark"] #xzk-cats .zk-top{background:#132A45;border-color:#1F3A58}
+:root[data-theme="dark"] #xzk-cats .zk-top b,
+:root[data-theme="dark"] #xzk-cats .zk-tile{color:#F4FAFF}
+:root[data-theme="dark"] #xzk-cats .zk-tile{background:#132A45;border-color:#1F3A58}
+</style>
+
+<script>
+(function(){
+  var NAV_CAT_SEL='[data-zk="cat"]';
+  var VISIBLE_ON_HOME=7;
+
+  /* 1. Fenêtre plein écran */
+  var ov=document.createElement('div');
+  ov.id='xzk-cats';
+  ov.innerHTML='<div class="zk-top"><button type="button" class="zk-back">← Retour</button><b>Catégories</b></div><div class="zk-grid"></div>';
+  document.body.appendChild(ov);
+  var grid=ov.querySelector('.zk-grid');
+
+  function originals(){
+    return Array.prototype.slice.call(document.querySelectorAll('#xcats button'))
+      .filter(function(b){ return !b.classList.contains('zk-more'); });
+  }
+
+  function openCats(){
+    grid.innerHTML='';
+    originals().forEach(function(orig){
+      var ic=orig.querySelector('i'), sp=orig.querySelector('span');
+      var t=document.createElement('button');
+      t.type='button';
+      t.className='zk-tile';
+      var i=document.createElement('i'); i.textContent=ic?ic.textContent:'•';
+      var s=document.createElement('span'); s.textContent=sp?sp.textContent:'';
+      t.append(i,s);
+      t.onclick=function(){
+        closeCats();
+        /* Ouvre la liste des annonces de cette catégorie (logique existante) */
+        var home=document.querySelector('#xnav [data-k="home"]');
+        if(home) home.click();
+        setTimeout(function(){ orig.click(); window.scrollTo(0,0); },0);
+      };
+      grid.appendChild(t);
+    });
+    ov.classList.add('open');
+    ov.scrollTop=0;
+  }
+  function closeCats(){ ov.classList.remove('open'); }
+  ov.querySelector('.zk-back').onclick=closeCats;
+
+  /* 2. Le bouton Catégories de la barre du bas ouvre la fenêtre */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest(NAV_CAT_SEL);
+    if(!b) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openCats();
+  },true);
+
+  /* 3. Sur l'accueil : 7 icônes + bouton « Tout voir » */
+  function setupHomeIcons(tries){
+    var c=document.getElementById('xcats');
+    var all=originals();
+    if(!c || !all.length){
+      if(tries<30) setTimeout(function(){ setupHomeIcons(tries+1); },200);
+      return;
+    }
+    if(c.dataset.zkDone==='1') return;
+    c.dataset.zkDone='1';
+    all.forEach(function(b,idx){ if(idx>=VISIBLE_ON_HOME) b.style.display='none'; });
+    var more=document.createElement('button');
+    more.type='button';
+    more.className='zk-more';
+    var mi=document.createElement('i'); mi.textContent='⋯';
+    var ms=document.createElement('span'); ms.textContent='Tout voir';
+    more.append(mi,ms);
+    more.onclick=openCats;
+    c.appendChild(more);
+  }
+  setupHomeIcons(0);
+})();
 </script>
 </body>
 </html>
