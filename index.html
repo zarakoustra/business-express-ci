@@ -6695,6 +6695,107 @@ header h1::after{
 /* Barre du bas : étiquettes plus nettes */
 #xnav button{font-size:11px;letter-spacing:.01em}
 #xnav button.on{text-shadow:0 0 8px rgba(91,225,255,.5)}
+</style><style>
+#zk-country{width:100%;margin-bottom:8px;min-height:46px}
 </style>
+
+<script>
+(function(){
+  /* Villes par pays : les noms doivent rester identiques à ceux déjà enregistrés dans les annonces */
+  var COUNTRIES={
+    "Côte d'Ivoire":['Abidjan','Bouaké','Yamoussoukro','Daloa','San-Pédro','Korhogo','Bonoua','Yaou','Grand-Bassam','Adiaké','Assinie','Aboisso'],
+    "Sénégal":['Dakar','Thiès','Saint-Louis','Kaolack','Ziguinchor','Touba','Mbour','Rufisque'],
+    "Mali":['Bamako','Sikasso','Mopti','Ségou','Kayes'],
+    "Burkina Faso":['Ouagadougou','Bobo-Dioulasso','Koudougou','Ouahigouya'],
+    "Guinée":['Conakry','Kindia','Labé','Kankan','Nzérékoré'],
+    "Bénin":['Cotonou','Porto-Novo','Parakou','Abomey-Calavi','Bohicon'],
+    "Togo":['Lomé','Sokodé','Kara','Kpalimé'],
+    "Niger":['Niamey','Zinder','Maradi'],
+    "Ghana":['Accra','Kumasi','Tamale','Takoradi','Cape Coast'],
+    "Nigeria":['Lagos','Abuja','Kano','Ibadan','Port Harcourt','Enugu'],
+    "Cameroun":['Douala','Yaoundé','Garoua','Bafoussam','Bamenda'],
+    "Gabon":['Libreville','Port-Gentil','Franceville'],
+    "RD Congo":['Kinshasa','Lubumbashi','Goma','Kisangani'],
+    "Maroc":['Casablanca','Rabat','Marrakech','Fès','Tanger'],
+    "Algérie":['Alger','Oran','Constantine'],
+    "Tunisie":['Tunis','Sfax','Sousse'],
+    "Égypte":['Le Caire','Alexandrie','Gizeh'],
+    "Kenya":['Nairobi','Mombasa','Kisumu'],
+    "Tanzanie":['Dar es Salaam','Dodoma','Arusha'],
+    "Ouganda":['Kampala','Entebbe','Gulu'],
+    "Afrique du Sud":['Johannesburg','Le Cap','Durban','Pretoria'],
+    "Autre pays":[]
+  };
+
+  /* Fuseau horaire -> pays, pour choisir le pays par défaut */
+  var TZ_MAP={
+    'Africa/Abidjan':"Côte d'Ivoire",'Africa/Dakar':'Sénégal','Africa/Bamako':'Mali',
+    'Africa/Ouagadougou':'Burkina Faso','Africa/Conakry':'Guinée','Africa/Porto-Novo':'Bénin',
+    'Africa/Lome':'Togo','Africa/Niamey':'Niger','Africa/Accra':'Ghana','Africa/Lagos':'Nigeria',
+    'Africa/Douala':'Cameroun','Africa/Libreville':'Gabon','Africa/Kinshasa':'RD Congo',
+    'Africa/Lubumbashi':'RD Congo','Africa/Casablanca':'Maroc','Africa/Algiers':'Algérie',
+    'Africa/Tunis':'Tunisie','Africa/Cairo':'Égypte','Africa/Nairobi':'Kenya',
+    'Africa/Dar_es_Salaam':'Tanzanie','Africa/Kampala':'Ouganda','Africa/Johannesburg':'Afrique du Sud'
+  };
+  var DEFAULT_COUNTRY="Côte d'Ivoire";
+
+  function $(id){ return document.getElementById(id); }
+
+  function detect(){
+    try{
+      var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if(TZ_MAP[tz]) return TZ_MAP[tz];
+    }catch(e){}
+    return DEFAULT_COUNTRY;
+  }
+
+  function run(tries){
+    var fv=$('fv'), vi=$('vi'), row=fv && fv.closest('.row');
+    if(!fv || !vi || !row){
+      if(tries<40) setTimeout(function(){ run(tries+1); },200);
+      return;
+    }
+    if($('zk-country')) return;
+
+    /* 1. Menu Pays, placé au-dessus des filtres */
+    var sel=document.createElement('select');
+    sel.id='zk-country';
+    sel.setAttribute('aria-label','Pays');
+    Object.keys(COUNTRIES).forEach(function(n){ sel.add(new Option(n,n)); });
+    var saved=null;
+    try{ saved=localStorage.getItem('zk_country'); }catch(e){}
+    sel.value = (saved && COUNTRIES.hasOwnProperty(saved)) ? saved : detect();
+    row.parentNode.insertBefore(sel,row);
+
+    /* 2. Remplit « Toutes les villes » et le formulaire de publication avec les villes du pays */
+    function fill(){
+      var list=(COUNTRIES[sel.value]||[]).concat(['Autre']);
+      var prevF=fv.value, prevV=vi.value;
+
+      fv.innerHTML='';
+      fv.add(new Option('Toutes les villes',''));
+      list.forEach(function(c){ fv.add(new Option(c,c)); });
+      if(list.indexOf(prevF)>=0) fv.value=prevF;
+
+      vi.innerHTML='';
+      list.forEach(function(c){ vi.add(new Option(c,c)); });
+      if(list.indexOf(prevV)>=0) vi.value=prevV;
+    }
+
+    /* 3. Changement de pays : on remet le filtre ville à « Toutes » et on relance la recherche */
+    sel.addEventListener('change',function(){
+      try{ localStorage.setItem('zk_country',sel.value); }catch(e){}
+      fv.value='';
+      fill();
+      fv.dispatchEvent(new Event('input'));
+      fv.dispatchEvent(new Event('change'));
+    });
+
+    fill();
+    fv.dispatchEvent(new Event('input'));
+  }
+  run(0);
+})();
+</script>
 </body>
 </html>
