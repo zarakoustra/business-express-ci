@@ -6699,8 +6699,7 @@ header h1::after{
 #zk-country{width:100%;margin-bottom:8px;min-height:46px}
 </style><style>
 #zk-country{width:100%;margin-bottom:8px;min-height:46px}
-</style>
-<script>
+</style><script>
 (function(){
   var COUNTRIES={
     "Côte d'Ivoire":['Abidjan','Bouaké','Yamoussoukro','Daloa','San-Pédro','Korhogo','Bonoua','Yaou','Grand-Bassam','Adiaké','Assinie','Aboisso'],
@@ -6737,6 +6736,7 @@ header h1::after{
   };
 
   function $(id){ return document.getElementById(id); }
+
   function detect(){
     try{
       var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -6745,26 +6745,55 @@ header h1::after{
     return "Côte d'Ivoire";
   }
 
-  function start(tries){
-    var fv=$('fv'), vi=$('vi'), row=fv && fv.closest('.row');
-    if(!fv || !vi || !row){
-      if(tries<50) setTimeout(function(){ start(tries+1); },200);
-      return;
-    }
-    if($('zk-country')) return;
-
+  function createMenu(){
+    var fv=$('fv'), row=fv && fv.closest('.row');
+    if(!row || $('zk-country')) return;
     var sel=document.createElement('select');
     sel.id='zk-country';
     sel.setAttribute('aria-label','Pays');
+    sel.style.cssText='width:100%;margin-bottom:8px;min-height:46px';
     Object.keys(COUNTRIES).forEach(function(n){ sel.add(new Option(n,n)); });
     var saved=null;
     try{ saved=localStorage.getItem('zk_country'); }catch(e){}
     sel.value=(saved && COUNTRIES.hasOwnProperty(saved)) ? saved : detect();
     row.parentNode.insertBefore(sel,row);
-
     sel.addEventListener('change',function(){
       try{ localStorage.setItem('zk_country',sel.value); }catch(e){}
+      fv.value='';
+      sync(true);
+      fv.dispatchEvent(new Event('input'));
     });
+  }
+
+  function fillSelect(sel, list, withAll, key){
+    if(sel.dataset.zkKey===key && sel.options.length===list.length+(withAll?1:0)) return;
+    var prev=sel.value;
+    sel.innerHTML='';
+    if(withAll) sel.add(new Option('Toutes les villes',''));
+    list.forEach(function(x){ sel.add(new Option(x,x)); });
+    var ok=list.indexOf(prev)>=0 || (withAll && prev==='');
+    sel.value = ok ? prev : (withAll ? '' : list[0]);
+    sel.dataset.zkKey=key;
+  }
+
+  function sync(force){
+    var c=$('zk-country'), fv=$('fv'), vi=$('vi');
+    if(!c || !fv || !vi) return;
+    var list=(COUNTRIES[c.value]||[]).concat(['Autre']);
+    var key=c.value;
+    if(force){ fv.dataset.zkKey=''; vi.dataset.zkKey=''; }
+    fillSelect(fv, list, true, key);
+    fillSelect(vi, list, false, key);
+  }
+
+  function start(tries){
+    if(!$('fv') || !$('vi')){
+      if(tries<50) setTimeout(function(){ start(tries+1); },200);
+      return;
+    }
+    createMenu();
+    sync(true);
+    setInterval(function(){ sync(false); },500);
   }
   start(0);
 })();
