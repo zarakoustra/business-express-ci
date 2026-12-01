@@ -7036,13 +7036,82 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
       window.scrollTo(0,0);
       sync();
     },true);
-
+    
     new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-tab','data-sub']});
     var ap=document.getElementById('authp');
     if(ap) new MutationObserver(sync).observe(ap,{attributes:true,attributeFilter:['hidden']});
     sync();
   }
   setup(0);
+})();
+</script><script>
+(function(){
+  const B = document.body;
+  const SUBS = ['xmine','xrev','xfaq','xnotif','xfol','xmoney','detail'];
+  const FLAGS = ['settings-open','catmode','sellmode','xprofmode'];
+  let restoring = false;
+
+  function snap(){
+    return {
+      tab: B.dataset.tab || '',
+      sub: B.dataset.sub || '',
+      flags: FLAGS.filter(c => B.classList.contains(c)),
+      hidden: Object.fromEntries(SUBS.map(id => {
+        const e = document.getElementById(id);
+        return [id, e ? e.hidden : true];
+      }))
+    };
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function apply(s){
+    restoring = true;
+    const nav = document.querySelector('#xnav button[data-k="' + s.tab + '"]');
+    if (nav && B.dataset.tab !== s.tab) nav.click();   // met à jour onglets et sections
+    FLAGS.forEach(c => B.classList.toggle(c, s.flags.includes(c)));
+    if (s.sub) B.dataset.sub = s.sub; else delete B.dataset.sub;
+    SUBS.forEach(id => { const e = document.getElementById(id); if (e) e.hidden = !!s.hidden[id]; });
+    setTimeout(() => { restoring = false; }, 120);
+  }
+
+  // Entrée initiale (niveau 0 = Mon Profil)
+  history.replaceState({ nav: 0, s: snap() }, '');
+  let before = null;
+
+  // Avant chaque clic : mémoriser l'état de départ
+  document.addEventListener('click', () => { if (!restoring) before = snap(); }, true);
+
+  // Après chaque clic : si l'état a changé, empiler une nouvelle page
+  document.addEventListener('click', () => {
+    if (restoring || !before) return;
+    const start = before; before = null;
+    setTimeout(() => {
+      if (restoring) return;
+      const now = snap();
+      if (same(start, now)) return;
+      const depth = (history.state && history.state.nav) || 0;
+      history.replaceState({ nav: depth, s: start }, '');
+      history.pushState({ nav: depth + 1, s: now }, '');
+    }, 60);
+  }, false);
+
+  // Boutons Retour : revenir d'une page dans l'historique, sinon comportement d'origine
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const isBack = b.id === 'subback' || b.classList.contains('settings-back') ||
+                   /^←|^✕/.test(b.textContent.trim()) || b.textContent.trim() === 'Fermer';
+    const depth = (history.state && history.state.nav) || 0;
+    if (!isBack || depth === 0) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    history.back();
+  }, true);
+
+  // Bouton Retour Android et navigateur
+  window.addEventListener('popstate', e => {
+    if (e.state && e.state.s) apply(e.state.s);
+  });
 })();
 </script>
 </body>
