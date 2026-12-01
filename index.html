@@ -6697,11 +6697,11 @@ header h1::after{
 #xnav button.on{text-shadow:0 0 8px rgba(91,225,255,.5)}
 </style><style>
 #zk-country{width:100%;margin-bottom:8px;min-height:46px}
+</style><style>
+#zk-country{width:100%;margin-bottom:8px;min-height:46px}
 </style>
-
 <script>
 (function(){
-  /* Villes par pays : les noms doivent rester identiques à ceux déjà enregistrés dans les annonces */
   var COUNTRIES={
     "Côte d'Ivoire":['Abidjan','Bouaké','Yamoussoukro','Daloa','San-Pédro','Korhogo','Bonoua','Yaou','Grand-Bassam','Adiaké','Assinie','Aboisso'],
     "Sénégal":['Dakar','Thiès','Saint-Louis','Kaolack','Ziguinchor','Touba','Mbour','Rufisque'],
@@ -6726,8 +6726,6 @@ header h1::after{
     "Afrique du Sud":['Johannesburg','Le Cap','Durban','Pretoria'],
     "Autre pays":[]
   };
-
-  /* Fuseau horaire -> pays, pour choisir le pays par défaut */
   var TZ_MAP={
     'Africa/Abidjan':"Côte d'Ivoire",'Africa/Dakar':'Sénégal','Africa/Bamako':'Mali',
     'Africa/Ouagadougou':'Burkina Faso','Africa/Conakry':'Guinée','Africa/Porto-Novo':'Bénin',
@@ -6737,64 +6735,285 @@ header h1::after{
     'Africa/Tunis':'Tunisie','Africa/Cairo':'Égypte','Africa/Nairobi':'Kenya',
     'Africa/Dar_es_Salaam':'Tanzanie','Africa/Kampala':'Ouganda','Africa/Johannesburg':'Afrique du Sud'
   };
-  var DEFAULT_COUNTRY="Côte d'Ivoire";
 
   function $(id){ return document.getElementById(id); }
-
   function detect(){
     try{
       var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
       if(TZ_MAP[tz]) return TZ_MAP[tz];
     }catch(e){}
-    return DEFAULT_COUNTRY;
+    return "Côte d'Ivoire";
   }
 
-  function run(tries){
+  function start(tries){
     var fv=$('fv'), vi=$('vi'), row=fv && fv.closest('.row');
     if(!fv || !vi || !row){
-      if(tries<40) setTimeout(function(){ run(tries+1); },200);
+      if(tries<50) setTimeout(function(){ start(tries+1); },200);
       return;
     }
     if($('zk-country')) return;
 
-    /* 1. Menu Pays, placé au-dessus des filtres */
     var sel=document.createElement('select');
     sel.id='zk-country';
     sel.setAttribute('aria-label','Pays');
     Object.keys(COUNTRIES).forEach(function(n){ sel.add(new Option(n,n)); });
     var saved=null;
     try{ saved=localStorage.getItem('zk_country'); }catch(e){}
-    sel.value = (saved && COUNTRIES.hasOwnProperty(saved)) ? saved : detect();
+    sel.value=(saved && COUNTRIES.hasOwnProperty(saved)) ? saved : detect();
     row.parentNode.insertBefore(sel,row);
 
-    /* 2. Remplit « Toutes les villes » et le formulaire de publication avec les villes du pays */
-    function fill(){
-      var list=(COUNTRIES[sel.value]||[]).concat(['Autre']);
-      var prevF=fv.value, prevV=vi.value;
-
-      fv.innerHTML='';
-      fv.add(new Option('Toutes les villes',''));
-      list.forEach(function(c){ fv.add(new Option(c,c)); });
-      if(list.indexOf(prevF)>=0) fv.value=prevF;
-
-      vi.innerHTML='';
-      list.forEach(function(c){ vi.add(new Option(c,c)); });
-      if(list.indexOf(prevV)>=0) vi.value=prevV;
-    }
-
-    /* 3. Changement de pays : on remet le filtre ville à « Toutes » et on relance la recherche */
     sel.addEventListener('change',function(){
       try{ localStorage.setItem('zk_country',sel.value); }catch(e){}
-      fv.value='';
-      fill();
-      fv.dispatchEvent(new Event('input'));
-      fv.dispatchEvent(new Event('change'));
     });
-
-    fill();
-    fv.dispatchEvent(new Event('input'));
   }
-  run(0);
+  start(0);
+})();
+</script><style>
+/* ===== MON PROFIL : style de la maquette (apparence seulement) ===== */
+#zk-profile{display:none;padding:4px 0 28px}
+body.zk-prof-on #zk-profile{display:block}
+body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
+.zkp-panel{
+  display:flex;flex-direction:column;gap:12px;padding:16px;
+  background:#0F2240;border:1px solid rgba(120,190,255,.12);border-radius:22px;
+  box-shadow:0 14px 36px rgba(0,0,0,.45);
+}
+.zkp-title{
+  display:flex;align-items:center;gap:10px;margin:2px 0 0;
+  font-size:19px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#F2F7FF;
+}
+.zkp-title .ti{font-size:26px;color:#5BE1FF}
+.zkp-sub{margin:-8px 0 4px;font-size:13px;color:#9DB2D1}
+.zkp-row{
+  display:flex;align-items:center;gap:14px;width:100%;min-height:74px;
+  padding:12px 16px;margin:0;border-radius:16px;
+  background:#1B3358;border:1px solid rgba(120,190,255,.1);
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+  color:#F2F7FF;font-size:16px;font-weight:600;text-align:left;text-decoration:none;
+}
+.zkp-row>.ti{font-size:24px;color:#5BE1FF;flex:none}
+.zkp-row.zkp-sm{min-height:60px}
+.zkp-txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.zkp-name{font-size:16px;font-weight:700;color:#F2F7FF}
+.zkp-row .zkp-name{flex:1}
+.zkp-desc{font-size:13px;font-weight:400;color:#9DB2D1}
+.zkp-chev{margin-left:auto;font-size:20px !important;color:#5BE1FF !important}
+.zkp-head{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}
+.zkp-head h2{margin:0;font-size:18px;font-weight:800;color:#F2F7FF}
+.zkp-back{
+  min-height:40px;padding:0 14px;border-radius:20px;
+  border:1px solid rgba(91,225,255,.45);background:rgba(16,30,58,.62);
+  color:#5BE1FF;font-size:14px;font-weight:700;white-space:nowrap;
+}
+.zkp-pref{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;border:1px solid rgba(120,190,255,.12);background:#1B3358}
+.zkp-pref label{font-size:13px;font-weight:600;color:#9DB2D1;margin-top:6px}
+.zkp-empty{font-size:14px;color:#9DB2D1;margin:8px 2px}
+</style>
+
+<script>
+(function(){
+  var body=document.body;
+  var view='home';
+  var lastOn=false;
+  var prefMoved=false;
+
+  /* Police d'icônes Tabler (mêmes icônes que la maquette) */
+  var font=document.createElement('link');
+  font.rel='stylesheet';
+  font.href='https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css';
+  document.head.appendChild(font);
+
+  function icon(name,extra){
+    var i=document.createElement('i');
+    i.className='ti '+name+(extra?' '+extra:'');
+    i.setAttribute('aria-hidden','true');
+    return i;
+  }
+  function norm(s){ return (s||'').replace(/^[^\p{L}\p{N}]+/u,'').replace(/\s+/g,' ').trim(); }
+  function sp(){ return document.getElementById('settingsPanel'); }
+  function byOpen(id){ var p=sp(); return p ? p.querySelector('[data-open="'+id+'"]') : null; }
+  function byClass(c){ var p=sp(); return p ? p.querySelector('.'+c) : null; }
+  function byLink(s){ var p=sp(); return p ? p.querySelector(s) : null; }
+  function byText(t){
+    var p=sp(); if(!p) return null;
+    return Array.prototype.find.call(p.querySelectorAll('button'),function(b){
+      return norm(b.textContent)===t;
+    }) || null;
+  }
+
+  /* Les 8 catégories : chaque bouton existant est réutilisé, rien n'est recréé */
+  var CATS=[
+    {id:'params',ico:'ti-settings',title:'Paramètres',desc:'Commandes, statistiques, annonces enregistrées',items:[
+      {label:'Mes commandes',ico:'ti-receipt',find:function(){return byText('Mes commandes');}},
+      {label:'Mes statistiques',ico:'ti-chart-bar',find:function(){return byText('Statistiques');}},
+      {label:'Mes annonces enregistrées',ico:'ti-heart',find:function(){return byText('Mes annonces enregistrées');}}
+    ]},
+    {id:'vendeur',ico:'ti-building-store',title:'Mon espace vendeur',desc:'Boutique, ventes, annonces…',items:[
+      {label:'Mes annonces',ico:'ti-list',find:function(){return byOpen('xmine');}},
+      {label:'Mes ventes et achats',ico:'ti-shopping-cart',find:function(){return byOpen('xsales');}},
+      {label:'Gagner du jeton',ico:'ti-coin',find:function(){return byOpen('xmoney');}}
+    ]},
+    {id:'communaute',ico:'ti-users',title:'Communauté',desc:'Avis, abonnés, partage',items:[
+      {label:'Mes avis',ico:'ti-star',find:function(){return byOpen('xrev');}},
+      {label:'Abonnés',ico:'ti-user-plus',find:function(){return byOpen('xfol');}},
+      {label:'Partager mon profil',ico:'ti-share',find:function(){return byOpen('xprofile');}}
+    ]},
+    {id:'securite',ico:'ti-shield-check',title:'Sécurité et modération',desc:'Protection et sécurité du compte',items:[
+      {label:'Modération',ico:'ti-shield-lock',find:function(){var b=byOpen('xadm');return (b && !b.hidden) ? b : null;}},
+      {label:'Changer mon mot de passe',ico:'ti-lock',find:function(){return byClass('account-password');}}
+    ]},
+    {id:'notifs',ico:'ti-bell',title:'Notifications et alertes',desc:'Notifications, recherches',items:[
+      {label:'Notifications',ico:'ti-bell',find:function(){return byOpen('xnotif');}}
+    ]},
+    {id:'profil',ico:'ti-user',title:'Mon profil',desc:'Informations personnelles',items:[
+      {label:'Modifier mon nom',ico:'ti-edit',find:function(){return byOpen('xname');}}
+    ]},
+    {id:'prefs',ico:'ti-adjustments-horizontal',title:'Préférences',desc:'Langue et apparence',items:[]},
+    {id:'aide',ico:'ti-headset',title:'Aide et assistance',desc:'FAQ et contact',items:[
+      {label:'Questions fréquentes',ico:'ti-help-circle',find:function(){return byOpen('xfaq');}},
+      {label:"Contacter l'agence",ico:'ti-flag',find:function(){return byOpen('xagency');}},
+      {label:'Contacter sur WhatsApp',ico:'ti-brand-whatsapp',link:'a[href*="wa.me"]'},
+      {label:'Envoyer un e-mail',ico:'ti-mail',link:'a[href^="mailto:"]'}
+    ]}
+  ];
+
+  var root=document.createElement('div');
+  root.id='zk-profile';
+
+  /* Langue et apparence : on déplace les menus existants, leurs écouteurs restent actifs */
+  var prefPanel=document.createElement('div');
+  prefPanel.className='zkp-pref';
+  function movePrefs(){
+    if(prefMoved) return;
+    var l=document.getElementById('appLanguage'), t=document.getElementById('appTheme');
+    if(!l || !t) return;
+    var nodes=[];
+    var ll=l.previousElementSibling, tl=t.previousElementSibling;
+    if(ll && ll.tagName==='LABEL') nodes.push(ll);
+    nodes.push(l);
+    if(tl && tl.tagName==='LABEL') nodes.push(tl);
+    nodes.push(t);
+    prefPanel.append.apply(prefPanel,nodes);
+    prefMoved=true;
+  }
+
+  function row(item){
+    var el=null, href=null;
+    if(item.find){ el=item.find(); }
+    else if(item.link){ el=byLink(item.link); if(el) href=el.href; }
+    if(!el) return null;
+    var r=document.createElement(href?'a':'button');
+    r.className='zkp-row zkp-sm';
+    if(href){
+      r.href=href;
+      if(href.indexOf('mailto:')!==0){ r.target='_blank'; r.rel='noopener noreferrer'; }
+    } else {
+      r.type='button';
+      r.onclick=function(){
+        var cur=item.find ? item.find() : null;
+        if(cur) cur.click();
+      };
+    }
+    var tx=document.createElement('span'); tx.className='zkp-name'; tx.textContent=item.label;
+    r.append(icon(item.ico), tx, icon('ti-chevron-right','zkp-chev'));
+    return r;
+  }
+
+  function renderHome(){
+    var panel=document.createElement('div'); panel.className='zkp-panel';
+    var t=document.createElement('h2'); t.className='zkp-title';
+    t.append(icon('ti-user-circle'), document.createTextNode('Mon profil'));
+    var s=document.createElement('p'); s.className='zkp-sub';
+    s.textContent='Gérez votre compte ZARAKOUSTRA';
+    panel.append(t,s);
+    CATS.forEach(function(c){
+      var b=document.createElement('button'); b.type='button'; b.className='zkp-row';
+      var tx=document.createElement('span'); tx.className='zkp-txt';
+      var n=document.createElement('span'); n.className='zkp-name'; n.textContent=c.title;
+      var d=document.createElement('span'); d.className='zkp-desc'; d.textContent=c.desc;
+      tx.append(n,d);
+      b.append(icon(c.ico), tx, icon('ti-chevron-right','zkp-chev'));
+      b.onclick=function(){ view=c.id; render(); window.scrollTo(0,0); };
+      panel.append(b);
+    });
+    root.append(panel);
+  }
+
+  function renderCat(c){
+    var head=document.createElement('div'); head.className='zkp-head';
+    var back=document.createElement('button'); back.type='button'; back.className='zkp-back';
+    back.textContent='← Mon profil';
+    back.onclick=function(){ view='home'; render(); window.scrollTo(0,0); };
+    var h=document.createElement('h2'); h.textContent=c.title;
+    head.append(back,h);
+    root.append(head);
+
+    var panel=document.createElement('div'); panel.className='zkp-panel';
+    if(c.id==='prefs'){
+      movePrefs();
+      panel.append(prefPanel);
+      root.append(panel);
+      return;
+    }
+    var n=0;
+    c.items.forEach(function(it){
+      var r=row(it);
+      if(r){ panel.append(r); n++; }
+    });
+    if(!n){
+      var e=document.createElement('p'); e.className='zkp-empty';
+      e.textContent='Aucune option disponible pour le moment.';
+      panel.append(e);
+    }
+    root.append(panel);
+  }
+
+  function render(){
+    root.replaceChildren();
+    var c=CATS.filter(function(x){ return x.id===view; })[0];
+    if(!c || view==='home') renderHome();
+    else renderCat(c);
+  }
+
+  /* Affiche le profil uniquement sur l'onglet Profil, quand l'utilisateur est connecté */
+  function sync(){
+    var authp=document.getElementById('authp');
+    var on = body.dataset.tab==='acc' && !body.dataset.sub && !!authp && authp.hidden;
+    if(body.dataset.tab!=='acc') view='home';
+    var subb=document.getElementById('subback');
+    if(subb) subb.textContent='← Mon profil';
+    body.classList.toggle('zk-prof-on', on);
+    if(on && !lastOn){ view='home'; render(); }
+    lastOn=on;
+  }
+
+  function setup(tries){
+    var x=document.getElementById('xacc');
+    if(!x || !sp()){
+      if(tries<40) setTimeout(function(){ setup(tries+1); },200);
+      return;
+    }
+    x.after(root);
+
+    /* Le bouton « ← Paramètres » ramène au profil principal */
+    document.addEventListener('click',function(e){
+      var s=e.target.closest && e.target.closest('#subback');
+      if(!s) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      delete body.dataset.sub;
+      body.classList.remove('settings-open');
+      view='home';
+      window.scrollTo(0,0);
+      sync();
+    },true);
+
+    new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-tab','data-sub']});
+    var ap=document.getElementById('authp');
+    if(ap) new MutationObserver(sync).observe(ap,{attributes:true,attributeFilter:['hidden']});
+    sync();
+  }
+  setup(0);
 })();
 </script>
 </body>
