@@ -6817,7 +6817,6 @@ function createMenu(){
   sel.id='zk-country';
   sel.setAttribute('aria-label','Pays');
   sel.style.cssText='width:100%;margin-bottom:8px;min-height:46px';
-
   Object.keys(COUNTRIES).forEach(function(n){
     var info=COUNTRY_INFO[n]||['🌍',''];
     sel.add(new Option(
@@ -6855,14 +6854,26 @@ function createMenu(){
     sel.dataset.zkKey=key;
   }
 
-  function sync(force){
-    var c=$('zk-country'), fv=$('fv'), vi=$('vi');
-    if(!c || !fv || !vi) return;
-    var list=(COUNTRIES[c.value]||[]).concat(['Autre']);
-    var key=c.value;
-    if(force){ fv.dataset.zkKey=''; vi.dataset.zkKey=''; }
-    fillSelect(fv, list, true, key);
-    fillSelect(vi, list, false, key);
+
+function sync(force){
+  var c = $('zk-country');
+  var fv = $('fv');
+  var vi = $('vi');
+
+  if(!c || !fv || !vi) return;
+
+  var key = c.value;
+  var cities = COUNTRIES[key] || [];
+
+  var list = cities.concat(['Autre']);
+
+  if(force){
+    fv.dataset.zkKey = '';
+    vi.dataset.zkKey = '';
+  }
+
+  fillSelect(fv, list, true, key);
+  fillSelect(vi, list, false, key);
   }
 
   function start(tries){
