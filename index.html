@@ -976,11 +976,18 @@ c.append(v,b);a.append(c);
 });
   }
   function err(e){
-const c=e?.code||'';
-$('amsg').textContent=c.includes('email-already')?'Cet e-mail a déjà un compte.':
-c.includes('weak')?'Mot de passe trop court (6 minimum).':
-c.includes('invalid')?'E-mail ou mot de passe incorrect.':'Une erreur est survenue.';
-}
+  console.error('Erreur Firebase :', e?.code, e?.message);
+
+  const c = e?.code || 'erreur-inconnue';
+
+  $('amsg').textContent =
+    c === 'auth/invalid-credential' ? 'Identifiants incorrects. ('+c+')' :
+    c === 'auth/user-not-found' ? 'Compte introuvable. ('+c+')' :
+    c === 'auth/wrong-password' ? 'Mot de passe incorrect. ('+c+')' :
+    c === 'auth/too-many-requests' ? 'Trop de tentatives. Réessaie plus tard. ('+c+')' :
+    c === 'auth/network-request-failed' ? 'Problème de connexion Internet. ('+c+')' :
+    'Erreur de connexion : '+c;
+  }
 
 ['q','fc','fv'].forEach(k=>$(k).oninput=render);
 $('top').onclick=()=>user?($('sellp').hidden=!$('sellp').hidden):($('authp').hidden=!$('authp').hidden);
