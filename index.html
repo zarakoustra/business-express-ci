@@ -6684,6 +6684,30 @@ header h1::after{
     "Afrique du Sud":['Johannesburg','Le Cap','Durban','Pretoria'],
     "Autre pays":[]
   };
+  var COUNTRY_INFO = {
+  "Côte d'Ivoire": ["🇨🇮", "+225"],
+  "Sénégal": ["🇸🇳", "+221"],
+  "Mali": ["🇲🇱", "+223"],
+  "Burkina Faso": ["🇧🇫", "+226"],
+  "Guinée": ["🇬🇳", "+224"],
+  "Bénin": ["🇧🇯", "+229"],
+  "Togo": ["🇹🇬", "+228"],
+  "Niger": ["🇳🇪", "+227"],
+  "Ghana": ["🇬🇭", "+233"],
+  "Nigeria": ["🇳🇬", "+234"],
+  "Cameroun": ["🇨🇲", "+237"],
+  "Gabon": ["🇬🇦", "+241"],
+  "RD Congo": ["🇨🇩", "+243"],
+  "Maroc": ["🇲🇦", "+212"],
+  "Algérie": ["🇩🇿", "+213"],
+  "Tunisie": ["🇹🇳", "+216"],
+  "Égypte": ["🇪🇬", "+20"],
+  "Kenya": ["🇰🇪", "+254"],
+  "Tanzanie": ["🇹🇿", "+255"],
+  "Ouganda": ["🇺🇬", "+256"],
+  "Afrique du Sud": ["🇿🇦", "+27"],
+  "Autre pays": ["🌍", ""]
+};
   var TZ_MAP={
     'Africa/Abidjan':"Côte d'Ivoire",'Africa/Dakar':'Sénégal','Africa/Bamako':'Mali',
     'Africa/Ouagadougou':'Burkina Faso','Africa/Conakry':'Guinée','Africa/Porto-Novo':'Bénin',
@@ -6711,7 +6735,12 @@ header h1::after{
     sel.id='zk-country';
     sel.setAttribute('aria-label','Pays');
     sel.style.cssText='width:100%;margin-bottom:8px;min-height:46px';
-    Object.keys(COUNTRIES).forEach(function(n){ sel.add(new Option(n,n)); });
+    Object.keys(COUNTRIES).forEach(function(n){
+  var info = COUNTRY_INFO[n] || ["🌍", ""];
+  var label = info[0] + " " + n +
+    (info[1] ? " (" + info[1] + ")" : "");
+  sel.add(new Option(label, n));
+});
     var saved=null;
     try{ saved=localStorage.getItem('zk_country'); }catch(e){}
     sel.value=(saved && COUNTRIES.hasOwnProperty(saved)) ? saved : detect();
