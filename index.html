@@ -6728,31 +6728,122 @@ header h1::after{
     return "Côte d'Ivoire";
   }
 
-  function createMenu(){
-    var fv=$('fv'), row=fv && fv.closest('.row');
-    if(!row || $('zk-country')) return;
-    var sel=document.createElement('select');
-    sel.id='zk-country';
-    sel.setAttribute('aria-label','Pays');
-    sel.style.cssText='width:100%;margin-bottom:8px;min-height:46px';
-    Object.keys(COUNTRIES).forEach(function(n){
-  var info = COUNTRY_INFO[n] || ["🌍", ""];
-  var label = info[0] + " " + n +
-    (info[1] ? " (" + info[1] + ")" : "");
-  sel.add(new Option(label, n));
-});
-    var saved=null;
-    try{ saved=localStorage.getItem('zk_country'); }catch(e){}
-    sel.value=(saved && COUNTRIES.hasOwnProperty(saved)) ? saved : detect();
-    row.parentNode.insertBefore(sel,row);
-    sel.addEventListener('change',function(){
-      try{ localStorage.setItem('zk_country',sel.value); }catch(e){}
-      fv.value='';
-      sync(true);
-      fv.dispatchEvent(new Event('input'));
-    });
-  }
+var COUNTRY_ALIASES = {
+  CI:"Côte d'Ivoire",
+  SN:"Sénégal",
+  ML:"Mali",
+  BF:"Burkina Faso",
+  GN:"Guinée",
+  BJ:"Bénin",
+  TG:"Togo",
+  NE:"Niger",
+  GH:"Ghana",
+  NG:"Nigeria",
+  CM:"Cameroun",
+  GA:"Gabon",
+  CD:"RD Congo",
+  MA:"Maroc",
+  DZ:"Algérie",
+  TN:"Tunisie",
+  EG:"Égypte",
+  KE:"Kenya",
+  TZ:"Tanzanie",
+  UG:"Ouganda",
+  ZA:"Afrique du Sud"
+};
 
+function countryFlag(code){
+  if(!code) return "🌍";
+  return code.toUpperCase().replace(/[A-Z]/g,function(c){
+    return String.fromCodePoint(127397+c.charCodeAt(0));
+  });
+}
+
+async function loadWorldCountries(sel){
+  try{
+    var response = await fetch(
+      'https://restcountries.com/v3.1/all?fields=name,cca2,idd,translations'
+    );
+
+    if(!response.ok) throw new Error('API indisponible');
+
+    var countries = await response.json();
+
+    countries.sort(function(a,b){
+      var na=(a.translations?.fra?.common || a.name.common);
+      var nb=(b.translations?.fra?.common || b.name.common);
+      return na.localeCompare(nb,'fr');
+    });
+
+    var selected = sel.value;
+    sel.replaceChildren();
+
+    countries.forEach(function(c){
+      var name = COUNTRY_ALIASES[c.cca2] ||
+        c.translations?.fra?.common ||
+        c.name.common;
+
+      var root = c.idd?.root || '';
+      var suffix = c.idd?.suffixes?.[0] || '';
+      var dial = root ? root+suffix : '';
+
+      var label = countryFlag(c.cca2)+' '+name+
+        (dial ? ' ('+dial+')' : '');
+
+      sel.add(new Option(label,name));
+    });
+
+    sel.add(new Option('🌍 Autre pays','Autre pays'));
+
+    var exists = Array.from(sel.options).some(
+      function(o){return o.value===selected;}
+    );
+
+    sel.value = exists ? selected : "Côte d'Ivoire";
+
+    if(!sel.value) sel.selectedIndex=0;
+
+  }catch(e){
+    console.error('Chargement des pays impossible :',e);
+    // En cas de panne, conserver la liste locale existante.
+  }
+    }
+      
+function createMenu(){
+  var fv=$('fv'), row=fv && fv.closest('.row');
+  if(!row || $('zk-country')) return;
+
+  var sel=document.createElement('select');
+  sel.id='zk-country';
+  sel.setAttribute('aria-label','Pays');
+  sel.style.cssText='width:100%;margin-bottom:8px;min-height:46px';
+
+  Object.keys(COUNTRIES).forEach(function(n){
+    var info=COUNTRY_INFO[n]||['🌍',''];
+    sel.add(new Option(
+      info[0]+' '+n+(info[1]?' ('+info[1]+')':''),
+      n
+    ));
+  });
+
+  var saved=null;
+  try{saved=localStorage.getItem('zk_country');}catch(e){}
+
+  sel.value=(saved && COUNTRIES.hasOwnProperty(saved))
+    ? saved : detect();
+
+  row.parentNode.insertBefore(sel,row);
+
+  sel.addEventListener('change',function(){
+    try{localStorage.setItem('zk_country',sel.value);}catch(e){}
+    fv.value='';
+    sync(true);
+    fv.dispatchEvent(new Event('input'));
+  });
+
+  loadWorldCountries(sel);
+}
+    
   function fillSelect(sel, list, withAll, key){
     if(sel.dataset.zkKey===key && sel.options.length===list.length+(withAll?1:0)) return;
     var prev=sel.value;
