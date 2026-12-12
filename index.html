@@ -7168,26 +7168,42 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
   let restoring = false;
 
   function snap(){
-    return {
-      tab: B.dataset.tab || '',
-      sub: B.dataset.sub || '',
-      flags: FLAGS.filter(c => B.classList.contains(c)),
-      hidden: Object.fromEntries(SUBS.map(id => {
-        const e = document.getElementById(id);
-        return [id, e ? e.hidden : true];
-      }))
-    };
+  return {
+    tab: B.dataset.tab || '',
+    sub: B.dataset.sub || '',
+    profileView: window.__zkProfileNav
+      ? window.__zkProfileNav.get()
+      : 'home',
+    flags: FLAGS.filter(c => B.classList.contains(c)),
+    hidden: Object.fromEntries(SUBS.map(id => {
+      const e = document.getElementById(id);
+      return [id, e ? e.hidden : true];
+    }))
+  };
   }
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   function apply(s){
-    restoring = true;
-    const nav = document.querySelector('#xnav button[data-k="' + s.tab + '"]');
-    if (nav && B.dataset.tab !== s.tab) nav.click();   // met à jour onglets et sections
-    FLAGS.forEach(c => B.classList.toggle(c, s.flags.includes(c)));
-    if (s.sub) B.dataset.sub = s.sub; else delete B.dataset.sub;
-    SUBS.forEach(id => { const e = document.getElementById(id); if (e) e.hidden = !!s.hidden[id]; });
-    setTimeout(() => { restoring = false; }, 120);
+  restoring = true;
+
+  const nav = document.querySelector('#xnav button[data-k="' + s.tab + '"]');
+  if(nav && B.dataset.tab !== s.tab) nav.click();
+
+  FLAGS.forEach(c => B.classList.toggle(c, s.flags.includes(c)));
+
+  if(s.sub) B.dataset.sub = s.sub;
+  else delete B.dataset.sub;
+
+  SUBS.forEach(id => {
+    const e = document.getElementById(id);
+    if(e) e.hidden = !!s.hidden[id];
+  });
+
+  if(window.__zkProfileNav && s.profileView){
+    window.__zkProfileNav.set(s.profileView);
+  }
+
+  setTimeout(() => { restoring = false; }, 200);
   }
   // Entrée initiale (niveau 0 = Mon Profil)
   history.replaceState({ nav: 0, s: snap() }, '');
