@@ -7097,6 +7097,20 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
     if(!c || view==='home') renderHome();
     else renderCat(c);
   }
+  window.__zkProfileNav = {
+  get: function(){
+    return view;
+  },
+  set: function(v){
+    if(v === 'home' || CATS.some(function(c){
+      return c.id === v;
+    })){
+      view = v;
+      render();
+      window.scrollTo(0,0);
+    }
+  }
+};
 
   /* Affiche le profil uniquement sur l'onglet Profil, quand l'utilisateur est connecté */
   function sync(){
