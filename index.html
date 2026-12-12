@@ -1067,7 +1067,12 @@ render();
 render();
   </script><script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 import {
 getFirestore,collection,query,where,orderBy,onSnapshot,addDoc,setDoc,updateDoc,doc
 } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
@@ -1128,8 +1133,9 @@ try{
 await sendPasswordResetEmail(auth,e);
 m.textContent='Si un compte existe avec cet e-mail, un lien de réinitialisation vient d’être envoyé. Pense à regarder les spams.';
 }catch(x){
-m.textContent=(x&&x.code||'').includes('invalid-email')?'E-mail invalide.':'Envoi impossible. Réessaie.';
-}
+console.error('Erreur réinitialisation :',x);
+m.textContent='Erreur : '+(x.code||x.message||'Inconnue');
+    }
 });
 $('signup').after(forgot);
 
