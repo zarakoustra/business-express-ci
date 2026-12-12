@@ -7066,8 +7066,16 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
     var head=document.createElement('div'); head.className='zkp-head';
     var back=document.createElement('button'); back.type='button'; back.className='zkp-back';
     back.textContent='← Mon profil';
-    back.onclick=function(){ view='home'; render(); window.scrollTo(0,0); };
-    var h=document.createElement('h2'); h.textContent=c.title;
+    back.onclick=function(){
+  if(window.history.length > 1){
+    window.history.back();
+  }else{
+    view='home';
+    render();
+    window.scrollTo(0,0);
+  }
+};
+   var h=document.createElement('h2'); h.textContent=c.title;
     head.append(back,h);
     root.append(head);
 
