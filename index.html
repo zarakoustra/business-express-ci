@@ -7140,19 +7140,6 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
     }
     x.after(root);
 
-    /* Le bouton « ← Paramètres » ramène au profil principal */
-    document.addEventListener('click',function(e){
-      var s=e.target.closest && e.target.closest('#subback');
-      if(!s) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      delete body.dataset.sub;
-      body.classList.remove('settings-open');
-      view='home';
-      window.scrollTo(0,0);
-      sync();
-    },true);
-    
     new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-tab','data-sub']});
     var ap=document.getElementById('authp');
     if(ap) new MutationObserver(sync).observe(ap,{attributes:true,attributeFilter:['hidden']});
