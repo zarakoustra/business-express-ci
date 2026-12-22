@@ -4033,26 +4033,83 @@ async function loadForm(){
   }catch(e){msg.textContent='Impossible de charger ta boutique.';}
 }
 
+
 save.onclick=async()=>{
   if(!user)return;
+
   const nom=F.nom.value.trim();
-  if(nom.length<2){msg.textContent='Donne un nom à ta boutique.';return;}
-  let w=F.wa.value.replace(/\D/g,'');
-  if(F.wa.value.trim()&&![10,13].includes(w.length)&&!/^\d{11,13}$/.test(w)){msg.textContent='Numéro WhatsApp invalide.';return;}
-  if(w.length===10)w='225'+w;
+  const presentation=F.pres.value.trim();
+  const ville=F.ville.value;
+  const horaires=F.horaires.value.trim();
+  const site=F.site.value.trim();
+  const adresse=F.adresse.value.trim();
+  const email=F.mail.value.trim();
+
+  let whatsapp=F.wa.value.replace(/\D/g,'');
+
+  if(nom.length<2){
+    msg.textContent='Donne un nom à ta boutique.';
+    return;
+  }
+
+  if(!ville){
+    msg.textContent='Choisis une ville.';
+    return;
+  }
+
+  if(site && !/^https:\/\//i.test(site)){
+    msg.textContent='Le site doit commencer par https://';
+    return;
+  }
+
+  if(presentation.length>500 || horaires.length>80){
+    msg.textContent='Certains champs sont trop longs.';
+    return;
+  }
+
+  if(F.wa.value.trim() && !/^\d{10}$|^\d{11,13}$/.test(whatsapp)){
+    msg.textContent='Numéro WhatsApp invalide.';
+    return;
+  }
+
+  if(whatsapp.length===10){
+    whatsapp='225'+whatsapp;
+  }
+
+  if(email && !/^.+@.+\..+$/.test(email)){
+    msg.textContent='Adresse e-mail invalide.';
+    return;
+  }
+
   save.disabled=true;
+
   try{
     await setDoc(doc(db,'shops',user.uid),{
-      nom,presentation:F.pres.value.trim(),ville:F.ville.value,
-      horaires:F.horaires.value.trim(),site:F.site.value.trim(),t:Date.now()
+      nom:nom,
+      presentation:presentation,
+      ville:ville,
+      horaires:horaires,
+      site:site,
+      status:'open',
+      t:Date.now()
     });
+
     await setDoc(doc(db,'shopContacts',user.uid),{
-      adresse:F.adresse.value.trim(),whatsapp:w,email:F.mail.value.trim()
+      adresse:adresse,
+      whatsapp:whatsapp,
+      email:email
     });
-    msg.textContent='Boutique enregistrée ✓';
-  }catch(e){msg.textContent='Enregistrement impossible. Vérifie les règles Firestore.';}
+
+    msg.textContent='Boutique enregistrée avec succès ✓';
+
+  }catch(e){
+    console.error('Erreur boutique :',e);
+    msg.textContent='Enregistrement impossible. Vérifie ta connexion et tes autorisations.';
+  }
+
   save.disabled=false;
 };
+  
 preview.onclick=()=>{location.href=location.origin+location.pathname+'?v='+user.uid;};
 
 /* bouton « Ma boutique » dans Paramètres */
