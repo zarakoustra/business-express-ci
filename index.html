@@ -7128,7 +7128,7 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
     var on = body.dataset.tab==='acc' && !body.dataset.sub && !!authp && authp.hidden;
     if(body.dataset.tab!=='acc') view='home';
     var subb=document.getElementById('subback');
-    if(subb) subb.textContent='← Mon profil';
+    if(subb) subb.textContent='← Précédent';
     body.classList.toggle('zk-prof-on', on);
     if(on && !lastOn){ view='home'; render(); }
     lastOn=on;
@@ -7211,16 +7211,22 @@ document.addEventListener('click', e => {
   }
 
   if (restoring || !before) return;
-    const start = before; before = null;
-    setTimeout(() => {
-      if (restoring) return;
-      const now = snap();
-      if (same(start, now)) return;
-      const depth = (history.state && history.state.nav) || 0;
-      history.replaceState({ nav: depth, s: start }, '');
-      history.pushState({ nav: depth + 1, s: now }, '');
-    }, 60);
-  }, false);
+
+  const start = before;
+  before = null;
+
+  setTimeout(() => {
+    if (restoring) return;
+
+    const now = snap();
+    if (same(start, now)) return;
+
+    const depth = (history.state && history.state.nav) || 0;
+
+    history.replaceState({ nav: depth, s: start }, '');
+    history.pushState({ nav: depth + 1, s: now }, '');
+  }, 60);
+}, false);
 
 /* Retour géré par l'historique de navigation */
 document.addEventListener('click', function(e){
@@ -7235,20 +7241,19 @@ document.addEventListener('click', function(e){
     return;
   }
 
-  delete body.dataset.sub;
-  body.classList.remove('settings-open');
+  delete B.dataset.sub;
+B.classList.remove('settings-open');
 
-  if(window.__zkProfileNav){
-    window.__zkProfileNav.set('home');
-  } else {
-    view = 'home';
-    render();
-    sync();
-  }
+if (window.__zkProfileNav) {
+  window.__zkProfileNav.set('home');
+} else {
+  view = 'home';
+  render();
+  sync();
+}
 
-  window.scrollTo(0,0);
+window.scrollTo(0, 0);
 }, true);
-
 /* Retour Android, iPhone et navigateur */
 window.addEventListener('popstate', function(e){
   if(e.state && e.state.s){
