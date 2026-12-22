@@ -7065,7 +7065,7 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
   function renderCat(c){
     var head=document.createElement('div'); head.className='zkp-head';
     var back=document.createElement('button'); back.type='button'; back.className='zkp-back';
-    back.textContent='← Mon profil';
+    back.textContent='← Précédent';
     back.onclick = function(e){
   e.preventDefault();
 
@@ -7198,12 +7198,19 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
   history.replaceState({ nav: 0, s: snap() }, '');
   let before = null;
 
-  // Avant chaque clic : mémoriser l'état de départ
-  document.addEventListener('click', () => { if (!restoring) before = snap(); }, true);
+// Avant chaque clic : mémoriser l'état de départ
+document.addEventListener('click', e => {
+  if (e.target.closest('.zkp-back, #subback')) return;
+  if (!restoring) before = snap();
+}, true);
+// Après chaque clic : si l'état a changé, empiler une nouvelle page
+document.addEventListener('click', e => {
+  if (e.target.closest('.zkp-back, #subback')) {
+    before = null;
+    return;
+  }
 
-  // Après chaque clic : si l'état a changé, empiler une nouvelle page
-  document.addEventListener('click', () => {
-    if (restoring || !before) return;
+  if (restoring || !before) return;
     const start = before; before = null;
     setTimeout(() => {
       if (restoring) return;
