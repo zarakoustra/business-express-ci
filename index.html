@@ -7066,11 +7066,13 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
     var head=document.createElement('div'); head.className='zkp-head';
     var back=document.createElement('button'); back.type='button'; back.className='zkp-back';
     back.textContent='← Mon profil';
-    back.onclick=function(){
-  if(window.history.length > 1){
-    window.history.back();
+    back.onclick = function(e){
+  e.preventDefault();
+
+  if(history.state && history.state.nav > 0){
+    history.back();
   }else{
-    view='home';
+    view = 'home';
     render();
     window.scrollTo(0,0);
   }
@@ -7214,29 +7216,38 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
   }, false);
 
 /* Retour géré par l'historique de navigation */
-document.addEventListener('click',function(e){
-  var s=e.target.closest && e.target.closest('#subback');
+document.addEventListener('click', function(e){
+  var s = e.target.closest && e.target.closest('#subback');
   if(!s) return;
 
   e.preventDefault();
   e.stopImmediatePropagation();
 
-  if((history.state && history.state.nav) > 0){
+  if(history.state && history.state.s && history.state.nav > 0){
     history.back();
     return;
   }
 
   delete body.dataset.sub;
   body.classList.remove('settings-open');
-  view='home';
-  window.scrollTo(0,0);
-  sync();
-},true);
 
-  // Bouton Retour Android et navigateur
-  window.addEventListener('popstate', e => {
-    if (e.state && e.state.s) apply(e.state.s);
-  });
+  if(window.__zkProfileNav){
+    window.__zkProfileNav.set('home');
+  } else {
+    view = 'home';
+    render();
+    sync();
+  }
+
+  window.scrollTo(0,0);
+}, true);
+
+/* Retour Android, iPhone et navigateur */
+window.addEventListener('popstate', function(e){
+  if(e.state && e.state.s){
+    apply(e.state.s);
+  }
+});
 })();
 </script>
 </body>
