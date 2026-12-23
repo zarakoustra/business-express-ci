@@ -6910,17 +6910,13 @@ body.zk-prof-on #xacc,body.zk-prof-on #xgrid{display:none !important}
 
   /* Les 8 catégories : chaque bouton existant est réutilisé, rien n'est recréé */
   var CATS=[
-    {id:'params',ico:'ti-settings',title:'Paramètres',desc:'Commandes, statistiques, annonces enregistrées',items:[
-      {label:'Mes commandes',ico:'ti-receipt',find:function(){return byText('Mes commandes');}},
-      {label:'Mes statistiques',ico:'ti-chart-bar',find:function(){return byText('Statistiques');}},
-      {label:'Mes annonces enregistrées',ico:'ti-heart',find:function(){return byText('Mes annonces enregistrées');}}
-    ]},
     {id:'vendeur',ico:'ti-building-store',title:'Mon espace vendeur',desc:'Boutique, ventes, annonces…',items:[
-      {label:'Mes annonces',ico:'ti-list',find:function(){return byOpen('xmine');}},
-      {label:'Mes ventes et achats',ico:'ti-shopping-cart',find:function(){return byOpen('xsales');}},
-      {label:'Gagner du jeton',ico:'ti-coin',find:function(){return byOpen('xmoney');}}
-    ]},
-    {id:'communaute',ico:'ti-users',title:'Communauté',desc:'Avis, abonnés, partage',items:[
+  {label:'Ma boutique',ico:'ti-building-store',find:function(){return byText('Ma boutique');}},
+  {label:'Mes annonces',ico:'ti-list',find:function(){return byOpen('xmine');}},
+  {label:'Mes ventes et achats',ico:'ti-shopping-cart',find:function(){return byOpen('xsales');}},
+  {label:'Gagner du jeton',ico:'ti-coin',find:function(){return byOpen('xmoney');}}
+]},
+         {id:'communaute',ico:'ti-users',title:'Communauté',desc:'Avis, abonnés, partage',items:[
       {label:'Mes avis',ico:'ti-star',find:function(){return byOpen('xrev');}},
       {label:'Abonnés',ico:'ti-user-plus',find:function(){return byOpen('xfol');}},
       {label:'Partager mon profil',ico:'ti-share',find:function(){return byOpen('xprofile');}}
