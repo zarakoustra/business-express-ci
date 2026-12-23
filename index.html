@@ -4188,11 +4188,27 @@ async function renderView(){
   const info=[d.ville,d.horaires].filter(Boolean).join(' · ');
   if(info)view.append(mk('p',{className:'mu',textContent:'📍 '+info}));
   if(d.site)view.append(mkA('🌐 Site web',d.site,'btn2'));
+  
   if(!user){
     view.append(mk('p',{className:'mu',textContent:'Connecte-toi pour voir les coordonnées du vendeur.'}));
     return;
   }
-  let c=null;
+  let c=null;if(user && user.uid===sid){
+  const edit=mk('button',{
+    type:'button',
+    className:'btn2',
+    textContent:'✏️ Modifier ma boutique'
+  });
+
+  edit.onclick=async()=>{
+    document.body.classList.remove('settings-open');
+    document.body.dataset.sub='xshop';
+    await loadForm();
+    window.scrollTo(0,0);
+  };
+
+  view.append(edit);
+  }
   try{c=await getDoc(doc(db,'shopContacts',sid));}catch(e){}
   const k=c&&c.exists()?c.data():{};
   const row=mk('div',{className:'row'});
