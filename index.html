@@ -4017,22 +4017,40 @@ sec.append(save,preview,msg);
 
 async function loadForm(){
   if(!user)return;
+
   F.ville.replaceChildren();
   [...$('vi').options].forEach(o=>F.ville.add(new Option(o.text,o.value)));
-  msg.textContent='';
+  msg.textContent='Chargement de ta boutique...';
+
   try{
     const [s,c]=await Promise.all([
       getDoc(doc(db,'shops',user.uid)),
       getDoc(doc(db,'shopContacts',user.uid)).catch(()=>null)
     ]);
+
     const d=s.exists()?s.data():{};
     const k=c&&c.exists()?c.data():{};
-    F.nom.value=d.nom||''; F.pres.value=d.presentation||''; F.ville.value=d.ville||'';
-    F.horaires.value=d.horaires||''; F.site.value=d.site||'';
-    F.adresse.value=k.adresse||''; F.wa.value=k.whatsapp?String(k.whatsapp).replace(/^225/,''):''; F.mail.value=k.email||'';
-  }catch(e){msg.textContent='Impossible de charger ta boutique.';}
-}
 
+    F.nom.value=d.nom||d.name||'';
+    F.pres.value=d.presentation||d.description||'';
+    F.ville.value=d.ville||d.city||'';
+    F.horaires.value=d.horaires||'';
+    F.site.value=d.site||d.link||'';
+
+    F.adresse.value=k.adresse||'';
+    F.wa.value=k.whatsapp
+      ?String(k.whatsapp).replace(/^225/,'')
+      :k.phone||'';
+    F.mail.value=k.email||'';
+
+    msg.textContent=s.exists()
+      ?'Boutique chargée ✓'
+      :'Aucune boutique enregistrée pour ce compte.';
+  }catch(e){
+    console.error('Erreur chargement boutique :',e);
+    msg.textContent='Impossible de charger ta boutique.';
+  }
+}
 
 save.onclick=async()=>{
   if(!user)return;
