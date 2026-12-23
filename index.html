@@ -4133,12 +4133,33 @@ preview.onclick=()=>{location.href=location.origin+location.pathname+'?v='+user.
 /* bouton « Ma boutique » dans Paramètres */
 const sp=$('settingsPanel');
 const openBtn=mk('button',{type:'button',className:'btn2',textContent:'🏪 Ma boutique'});
-openBtn.onclick=()=>{
-  if(!user){alert('Connecte-toi pour gérer ta boutique.');return;}
-  document.body.classList.remove('settings-open');
-  document.body.dataset.sub='xshop';
-  loadForm();
-  window.scrollTo(0,0);
+openBtn.onclick=async()=>{
+  if(!user){
+    alert('Connecte-toi pour gérer ta boutique.');
+    return;
+  }
+
+  openBtn.disabled=true;
+
+  try{
+    const s=await getDoc(doc(db,'shops',user.uid));
+
+    if(s.exists()){
+      location.href=location.origin+location.pathname+'?v='+encodeURIComponent(user.uid);
+      return;
+    }
+
+    document.body.classList.remove('settings-open');
+    document.body.dataset.sub='xshop';
+    await loadForm();
+    window.scrollTo(0,0);
+
+  }catch(e){
+    console.error('Erreur ouverture boutique :',e);
+    alert('Impossible de vérifier ta boutique. Réessaie.');
+  }finally{
+    openBtn.disabled=false;
+  }
 };
 const ref=sp.querySelector('[data-open="xmine"]');
 ref?ref.before(openBtn):sp.append(openBtn);
