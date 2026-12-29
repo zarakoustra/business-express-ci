@@ -4144,8 +4144,6 @@ openBtn.onclick=async()=>{
   try{
     const s=await getDoc(doc(db,'shops',user.uid));
     
-    }
-
     document.body.classList.remove('settings-open');
     document.body.dataset.sub='xshop';
     await loadForm();
