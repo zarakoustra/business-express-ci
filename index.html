@@ -4161,6 +4161,54 @@ openBtn.onclick=async()=>{
 const ref=sp.querySelector('[data-open="xmine"]');
 ref?ref.before(openBtn):sp.append(openBtn);
 
+/* ===== BOUTON FLOTTANT BOUTIQUE ===== */
+const shopFloat = mk('button', {
+  type: 'button',
+  id: 'zkShopFloat',
+  innerHTML: '<span>🏪</span><small>Boutique</small>'
+});
+
+shopFloat.onclick = () => {
+  openBtn.click();
+};
+
+document.body.append(shopFloat);
+
+const shopFloatStyle = mk('style');
+shopFloatStyle.textContent = `
+#zkShopFloat{
+  position:fixed;
+  right:18px;
+  bottom:calc(105px + env(safe-area-inset-bottom,0px));
+  z-index:150;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:#0B6FA8;
+  color:#fff;
+  border:2px solid #fff;
+  box-shadow:0 4px 14px rgba(11,37,69,.25);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  padding:4px;
+}
+#zkShopFloat span{
+  font-size:25px;
+  line-height:1.1;
+}
+#zkShopFloat small{
+  font-size:10px;
+  font-weight:800;
+}
+:root[data-theme="dark"] #zkShopFloat{
+  border-color:#65BDEB;
+}
+`;
+document.head.append(shopFloatStyle);
+  
 /* ===================== 1. BOUTIQUE : vitrine publique (?v=uid) ===================== */
 let view=null;
 if(sid){
