@@ -4143,10 +4143,7 @@ openBtn.onclick=async()=>{
 
   try{
     const s=await getDoc(doc(db,'shops',user.uid));
-
-    if(s.exists()){
-      location.href=location.origin+location.pathname+'?v='+encodeURIComponent(user.uid);
-      return;
+    
     }
 
     document.body.classList.remove('settings-open');
