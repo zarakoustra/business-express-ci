@@ -4165,9 +4165,25 @@ const shopFloat = mk('button', {
   id: 'zkShopFloat',
   innerHTML: '<span>🏪</span><small>Boutique</small>'
 });
+shopFloat.onclick = async () => {
+  if (!user) {
+    alert('Connecte-toi pour gérer ta boutique.');
+    return;
+  }
 
-shopFloat.onclick = () => {
-  openBtn.click();
+  shopFloat.disabled = true;
+
+  try {
+    document.body.classList.remove('settings-open');
+    document.body.dataset.sub = 'xshop';
+    await loadForm();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    console.error('Erreur ouverture boutique :', e);
+    alert('Impossible d’ouvrir ta boutique. Réessaie.');
+  } finally {
+    shopFloat.disabled = false;
+  }
 };
 
 document.body.append(shopFloat);
